@@ -3,7 +3,7 @@ This is a selection of small recipes to show what's possible with the Readwise m
 
 # Creating persistent and protected links from your Readwise notes
 
-Changes to notes in Obsidian are overwritten during a sync whenever a change is made to an item in Readwise. This complicates a number of things, including safely creating links from Readwise notes in Obsidian to other notes.
+Local changes to your notes in Obsidian are overwritten during a sync whenever a change is made to an item in Readwise. This complicates a number of things, including safely creating links from Readwise notes in Obsidian to other notes.
 
 By using the plugin's frontmatter protection feature, you can weave the web of Obsidian notes safely, and confidently. Simply enable frontmatter management and add a `connections` property (you can name it differently) as a protected field. 
 
