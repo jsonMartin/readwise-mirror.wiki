@@ -1,5 +1,3 @@
-# Guide: Templating
-
 Readwise Mirror uses the powerful [Nunjucks templating engine](https://mozilla.github.io/nunjucks/templating.html) to give you full control over the content and structure of your notes. This guide covers the available templates, variables, and filters that you can use to customize your sync.
 
 ### The Building Blocks of a Template
