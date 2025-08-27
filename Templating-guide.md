@@ -8,7 +8,7 @@ The templating system works by combining templates, variables, and filters:
 
 #### 1. Templates: The Blueprint
 
-*   **Function:** A template is a text file that defines the structure and layout of your final note. It contains a mix of static text (like headings) and dynamic placeholders for your Readwise data. The plugin uses three templates which are combined to create a single file.
+*   **Function:** A template defines the structure and layout of the Obsidian notes this plugin generates from each Readwise item that is synced. It contains a mix of static text (like headings) and dynamic placeholders for your Readwise data. The plugin uses three templates which are combined to create a single note.
 
 *   **Application:** The plugin builds each note in a specific order:
     1.  First, the **Frontmatter Template** is processed to create the note's metadata.
