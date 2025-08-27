@@ -1,25 +1,53 @@
-This guide explains how Readwise Mirror tracks and names your note files. Properly configuring these settings is the most important step to ensure a stable and predictable library in Obsidian.
+This guide explains how Readwise Mirror tracks and names your note files. Properly configuring these settings is the most important step to ensure a stable and predictable library in Obsidian. It enables advanced features like single-note updates, Readwise library-wide frontmatter updates, or the possibility to deduplicate Readwise items and deal with name collisions for Readwise items that share the same title.
 
-# What is File Tracking?
+File tracking and naming settings are found in the settings tab with the same name and consist of three sections:
 
-File tracking is the mechanism the plugin uses to uniquely identify each item from your Readwise library. When enabled, the plugin embeds a unique Readwise URL (`highlights_url`) into each note's frontmatter.
+- **File tracking**
+- **File name update on sync**
+- **Filename customizations**
 
-**It is highly recommended that you enable File Tracking immediately after installing the plugin.**
+# What is File tracking?
 
-# Why is File Tracking Essential?
+File tracking is the mechanism the plugin uses to uniquely identify each item from your Readwise library. When enabled, the plugin embeds a unique Readwise URL (`highlights_url`) into each note's frontmatter under a dedicated (customisable) frontmatter property name. 
 
-1.  **Prevents Duplicates:** If you change an article's title in Readwise, the plugin will recognize it's the same item and simply rename the existing file in Obsidian instead of creating a new, duplicate one.
-2.  **Maintains Internal Links:** Because the plugin renames files instead of creating new ones, all your internal `[[wikilinks]]` pointing to that note are automatically updated by Obsidian and will not break.
-3.  **Enables Advanced Features:** Powerful features like Frontmatter Protection and the "Update all frontmatter" command depend on file tracking to work correctly.
+>[!IMPORTANT]
+>Due to legacy reasons, File tracking is currently disabled on default. It is hiwever highly recommended that you enable File tracking immediately after installing the plugin.
+
+>[!WARNING]
+>Without precautions and a manual migration process linking will break if you change the tracking property name after your Readwise library has been synced at least once. Please consult the section on changing the tracking property below if you wish to change it anyway,
+
+# Why is File tracking essential?
+
+There are a number of reasons why File tracking is an essential feature of the Readwise mirror plugin:
+
+1.  **Enables Advanced Features:** Powerful features like [Frontmatter protection](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Frontmatter-management), the "Update current note" and the "Update all frontmatter" commands depend on file tracking to work correctly.
+2.  **Prevents Duplicates:** If you change an article's title in Readwise, the plugin will still find the corresponding note in the Obsidian Vault and update it instead of creating a new Obsidian note with a different name.  
+3.  **Maintains Internal Links:** If the respective setting is turned on, the plugin can also update the File name on sync while keeping the link to Readwise. 
 
 > [!IMPORTANT]
 > File tracking currently works **across your entire vault**. If you move a tracked note out of the Readwise library folder, the plugin will still find and overwrite it during the next sync. To stop a note from being tracked, you must manually remove the tracking property (e.g., `uri`) from its frontmatter.
 
 ---
 
+Once enabled, an additional setting to enable or disable updates to a note's file name and three additional commands become available to the user. 
+
+- `Update current note`: Update the currently selected note based on the Readwise tracking property. Pro tip: You can use this command to quickly test how changes to templates or the file name properties (see below) will impact your notes before you go and rebuild your entire Readwise Library in your Vault.
+- `Update all readwise note frontmatter`: Scan all notes in your Readwise library folder and update their frontmatter according to your current frontmatter template and protection settings, without changing the note content or filename. This is useful after changing your frontmatter template or protection settings. 
+- `Adjust Filenames to current settings`: Clean up filenames of existing notes in your Readwise library folder based on current filename settings (whitespace removal and slugify only for the time being)
+
+# Update file names on sync
+
+When the **File name update on sync** toggle is on, the plugin will update a note's file name to the current filename settings (below) as soon as a specific note is synced/updated in Obsidian:
+
+- When you download the full library with **Download entire Readwise library (force)**
+- When you run **Sync new highlights** and the note is included in the update
+- When you run the **Update current note**
+
+This setting requires file tracking to be enabled. Otherwise, the filename of a note will remain stable across syncs, even if you change the settings related to filenames. Keeping this off might be of relevance if your workflow requires stable file names in your Obsidian Vault.
+
 # Customizing Filenames
 
-You can define a custom filename template in the "File tracking and naming" settings tab using Nunjucks variables.
+When **File name update on sync** is enabled, you can further define a custom filename template using Nunjucks variables.
 
 ## Basic Template Variables
 You can use any of the [Document Variables](./Templating-Guide#document-variables) in your template. The most common are:
@@ -32,7 +60,7 @@ You can use any of the [Document Variables](./Templating-Guide#document-variable
 | `{{ id }}` | The unique Readwise ID for the item. |
 | `{{ category }}` | The category (e.g., `books`, `articles`). |
 
-### Example Filename Templates
+## Example Filename Templates
 
 *   **Default (Title only):**
     ```nunjucks
@@ -127,3 +155,20 @@ When multiple files share the same path:
 📄 "My Article <hash2>.md" (third file)
 └── First file keeps original name, others get unique hashes added to it.
 ```
+
+## Changing the name of the tracking property
+
+Proceed as follows if you change your mind about the (default) name of the tracking property:
+
+1. Backup your Vault
+2. Enable frontmatter and add a new line with the desired new property name (`rwid` in our example)
+```yaml
+   ---
+   rwid: {{ highlights_url }}
+   ---
+```
+3. Install the "Linter" plugin in Obsidian and run "Lint" on the "Readwise library" folder in your Vault. This will help identify all notes which have invalid frontmatter / properties. Fix those errors. 
+4. Run "Update current note" with a note to verify that the new tracking property is properly added and that the old property is kept. In our example, our note would have both `uri` and `rwid` with identical values in its frontmatter. If not, any further steps risk messing up with your Readwise library.
+5. Run "Update all readwise note frontmatter" on your Vault to update *all* notes in your Readwise library with the new property (Do some tests, 
+6. Change the tracking property in the settings to the new name (in our example: `rwid`) and remove the line you added from the frontmatter template
+7. Optionally: run "Update all readwise note frontmatter" to remove the old property or remove it via another means (Linter can also remove individual frontmatter fields)
