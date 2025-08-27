@@ -1,5 +1,3 @@
-# Guide: Installation & Setup
-
 This guide will walk you through installing the Readwise Mirror plugin, authenticating your Readwise account, and performing your first sync.
 
 ## Installation
