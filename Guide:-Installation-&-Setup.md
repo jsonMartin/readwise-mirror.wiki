@@ -82,6 +82,9 @@ When this setting is enabled, you can specify a comma-separated list of tags whi
 
 Your library is now synced! The next step is to customize the plugin's output to match your personal workflow. We highly recommend reviewing the following guides:
 
-*   [**Guide: File Tracking & Naming**](https://github.com/jsonMartin/readwise-mirror/wiki/File-tracking-and-naming): Learn how to configure filenames and prevent broken links.
-*   [**Guide: Templating**](https://github.com/jsonMartin/readwise-mirror/wiki/Templating-guide): Format your notes exactly how you want them.
-*   [**Guide: Advanced Frontmatter Management**](https://github.com/jsonMartin/readwise-mirror/wiki/Frontmatter-management): Advanced features for a better experience in Obsidian.
+
+*   [**Guide: File Tracking & Naming**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-File-tracking-and-naming): Learn how to configure filenames and prevent broken links.
+*   [**Guide: Templating**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating): Format your notes exactly how you want them.
+*   [**Guide: Frontmatter Management**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Frontmatter-management): Advanced features for a better experience in Obsidian.
+
+You also might want to check out some of the advanced [**Recipes**](https://github.com/jsonMartin/readwise-mirror/wiki/Recipes:-Advanced-use-of-the-Readwise-mirror-plugin) to make the best use of the plugin. 
