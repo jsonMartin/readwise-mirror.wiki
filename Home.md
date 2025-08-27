@@ -6,10 +6,10 @@ This Wiki contains documentation about advanced features, such as filtering by t
  
 The plugin can be configured via numerous settings and has different, advanced features that will allow for better integration of your Readwise highlights into your Obsidian vault. Please make sure you read the documentation pages in the Wiki:
 
-*   [**Installation & Setup**](https://github.com/jsonMartin/readwise-mirror/wiki/Installation-%26-Setup/): How to install the Readwise Mirror plugin, authenticating your Readwise account, and performing your first sync.
-*   [**Guide: File Tracking & Naming**](https://github.com/jsonMartin/readwise-mirror/wiki/File-tracking-and-naming): Learn how to configure filenames and prevent broken links.
-*   [**Guide: Templating**](https://github.com/jsonMartin/readwise-mirror/wiki/Templating-guide): Format your notes exactly how you want them.
-*   [**Guide: Advanced Frontmatter Management**](https://github.com/jsonMartin/readwise-mirror/wiki/Frontmatter-management): Advanced features for a better experience in Obsidian.
+*   [**Installation & Setup**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Installation-&-Setup): How to install the Readwise Mirror plugin, authenticating your Readwise account, and performing your first sync.
+*   [**Guide: File Tracking & Naming**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-File-tracking-and-naming): Learn how to configure filenames and prevent broken links.
+*   [**Guide: Templating**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating): Format your notes exactly how you want them.
+*   [**Guide: Frontmatter Management**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Frontmatter-management): Advanced features for a better experience in Obsidian.
 
 You also might want to check out some of the advanced [**Recipes**](https://github.com/jsonMartin/readwise-mirror/wiki/Recipes:-Advanced-use-of-the-Readwise-mirror-plugin) to make the best use of the plugin. 
 
