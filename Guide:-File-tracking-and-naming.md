@@ -53,7 +53,7 @@ This setting requires file tracking to be enabled.
 
 # Customizing Filenames
 
-When **File name update on sync** is enabled, you can further define a custom filename template using Nunjucks variables.
+When **File name update on sync** is enabled, you can further define a custom filename template using Nunjucks variables. The filename will be sanitized, and illegal characters will be removed. 
 
 ## Basic Template Variables
 
@@ -62,7 +62,6 @@ You can use any of the [Document Variables](https://github.com/jsonMartin/readwi
 | Variable | Description |
 |---|---|
 | `{{ title }}` | The title of the document. |
-| `{{ sanitized_title }}` | A filesystem-safe version of the title. |
 | `{{ author }}` | The author's name. |
 | `{{ id }}` | The unique Readwise ID for the item. |
 | `{{ category }}` | The category (e.g., `books`, `articles`). |
@@ -84,14 +83,6 @@ You can use any of the [Document Variables](https://github.com/jsonMartin/readwi
     ```
 
     *Result:* `The Psychology of Money - Morgan Housel.md`
-
-- **Prefix with Category:**
-
-    ```nunjucks
-    {{ category }}/{{ title }}
-    ```
-
-    *Result:* `books/The Psychology of Money.md` (This will create subfolders for each category).
 
 - **Unique ID with Timestamp:**
 
