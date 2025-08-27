@@ -1,4 +1,4 @@
-This guide explains how Readwise Mirror tracks and names your note files. Properly configuring these settings is the most important step to ensure a stable and predictable library in Obsidian. It enables advanced features like single-note updates, Readwise library-wide frontmatter updates, or the possibility to deduplicate Readwise items and deal with name collisions for Readwise items that share the same title.
+This guide explains how Readwise Mirror tracks and names your note files. Properly configuring these settings is the most important step to ensure a stable and predictable Readwise library in Obsidian. These settings enable advanced features like single-note updates, Readwise library-wide frontmatter updates, or the possibility to deduplicate Readwise notes, and deal with name collisions for Readwise items that share the same title. They can also be used to ensure all your Readwise notes following the same file name scheme, even if you change them. 
 
 File tracking and naming settings are found in the settings tab with the same name and consist of three sections:
 
@@ -8,7 +8,7 @@ File tracking and naming settings are found in the settings tab with the same na
 
 # What is File tracking?
 
-File tracking is the mechanism the plugin uses to uniquely identify each item from your Readwise library. When enabled, the plugin embeds a unique Readwise URL (`highlights_url`) into each note's frontmatter under a dedicated (customisable) frontmatter property name. 
+File tracking is the mechanism the plugin uses to uniquely identify each item from your Readwise library. When enabled, the plugin embeds a unique Readwise URL (`highlights_url`) into each note's frontmatter under a dedicated (customisable) frontmatter property name. As this URL is unique to each Readwise item, it can be used to link a note in Obsidian back to Readwise. 
 
 >[!IMPORTANT]
 >Due to legacy reasons, File tracking is currently disabled on default. It is hiwever highly recommended that you enable File tracking immediately after installing the plugin.
@@ -23,9 +23,10 @@ There are a number of reasons why File tracking is an essential feature of the R
 1.  **Enables Advanced Features:** Powerful features like [Frontmatter protection](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Frontmatter-management), the "Update current note" and the "Update all frontmatter" commands depend on file tracking to work correctly.
 2.  **Prevents Duplicates:** If you change an article's title in Readwise, the plugin will still find the corresponding note in the Obsidian Vault and update it instead of creating a new Obsidian note with a different name.  
 3.  **Maintains Internal Links:** If the respective setting is turned on, the plugin can also update the File name on sync while keeping the link to Readwise. 
+4. **Future uses:** Combining reliable links from notes into Readwise could be used for future uses. For example, the plugin could be extended to update certain metadata like author, title, tags, or even the category of an item in Readwise when the corresponding property in a Readwise note on your Obsidian vault changes. 
 
 > [!IMPORTANT]
-> File tracking currently works **across your entire vault**. If you move a tracked note out of the Readwise library folder, the plugin will still find and overwrite it during the next sync. To stop a note from being tracked, you must manually remove the tracking property (e.g., `uri`) from its frontmatter.
+> File tracking currently works **across your entire vault**. If you move a tracked note out of the Readwise library folder, the plugin will still find and overwrite it during the next sync. To stop a note from being tracked, you must manually remove the tracking property (e.g., `uri`) from its frontmatter. It is planned to change this such that only notes within the Readwise library folder are considered. 
 
 ---
 
