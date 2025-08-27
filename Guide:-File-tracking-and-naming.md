@@ -1,5 +1,3 @@
-# Guide: File Tracking & Naming
-
 This guide explains how Readwise Mirror tracks and names your note files. Properly configuring these settings is the most important step to ensure a stable and predictable library in Obsidian.
 
 ## What is File Tracking?
