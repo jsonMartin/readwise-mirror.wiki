@@ -1,0 +1,1 @@
+The `readwise-mirror` plugin has powerful features for file tracking and naming
