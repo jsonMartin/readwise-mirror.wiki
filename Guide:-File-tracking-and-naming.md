@@ -14,7 +14,7 @@ File tracking is the mechanism the plugin uses to uniquely identify each item fr
 >Due to legacy reasons, File tracking is currently disabled on default. It is hiwever highly recommended that you enable File tracking immediately after installing the plugin.
 
 >[!WARNING]
->Without precautions and a manual migration process linking will break if you change the tracking property name after your Readwise library has been synced at least once. Please consult the section on changing the tracking property below if you wish to change it anyway,
+>Without precautions and a manual migration process, file tracking and links back to Readwise **will** break if you change the tracking property name after your Readwise library has been synced at least once. Please consult the section on changing the tracking property below if you wish to change it anyway.
 
 # Why is File tracking essential?
 
