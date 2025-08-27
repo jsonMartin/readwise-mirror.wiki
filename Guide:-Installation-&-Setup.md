@@ -1,10 +1,10 @@
 This guide will walk you through installing the Readwise Mirror plugin, authenticating your Readwise account, and performing your first sync.
 
-## Installation
+# Installation
 
 You can install the plugin either directly from Obsidian's community plugin browser or manually from GitHub.
 
-### Method 1: From the Community Plugins Browser (Recommended)
+## Method 1: From the Community Plugins Browser (Recommended)
 
 This is the simplest and most direct way to install the plugin.
 
@@ -16,11 +16,11 @@ This is the simplest and most direct way to install the plugin.
 6.  Click the **Install** button.
 7.  Once installation is complete, click the **Enable** button to activate the plugin.
 
-### Method 2: Manual Installation
+## Method 2: Manual Installation
 
 Use this method if you want to install a specific version or a pre-release that is not yet available in the community browser.
 
-#### Using BRAT for Beta Testing
+### Using BRAT for Beta Testing
 
 The current recommended way to test beta features is by using BRAT:
 
@@ -31,7 +31,7 @@ The current recommended way to test beta features is by using BRAT:
    - Select the preferred (pre-)release or `latest` in the version dropdown (available from BRAT `1.1.0`)
    - Click "Add Plugin"
 
-#### Fully Manual Download
+### Fully Manual Download
 
 - Browse to [releases](https://github.com/jsonMartin/readwise-mirror/releases)
 - Download `main.js` and `manifest.json` of the latest release
@@ -41,7 +41,7 @@ The current recommended way to test beta features is by using BRAT:
   - If it refuses to activate with an error message, open the developer console (with Ctrl-Shift-I) and check for error messages.
 ---
 
-## Initial Setup: Authentication and First Sync
+# Initial Setup: Authentication and First Sync
 
 After installing and enabling the plugin, you need to connect it to your Readwise account.
 
@@ -59,7 +59,7 @@ The sync process will begin. Depending on the size of your library, this may tak
 
 ---
 
-## Overview of General Settings
+# Overview of General Settings
 
 Before you start customizing templates, it's a good idea to review these core settings.
 
@@ -71,14 +71,14 @@ Before you start customizing templates, it's a good idea to review these core se
 
 *   **Debug mode:** If you encounter issues, enabling this option will write a detailed log to the developer console, which can help with troubleshooting.
 
-### Filter by tag
+## Filter by tag
 
 When this setting is enabled, you can specify a comma-separated list of tags which will be used to filter items which are written to your Obsidian library. Any readwise item which has a document tag matching any of the defined tags will be sycned. This applies to a full download and updates.
 
 >[!CAUTION]
 >**Enabling or disabling this setting might have wide reaching consequences**. Please maker sure you are fully aware of the effects filtering by tags might have. If you plan to use this feature you should consider recreating your Readwise library folder in Obsidian from scratch or make sure you delete all *unwanted* Readwise items manually. Enabling or disabling between update syncs might leave your library in an undefined state with missing highlights. You should be particularly cautios if you use features like protected frontmatter, e.g. to create persistent links in readwise notes.
 
-## What's Next?
+# What's Next?
 
 Your library is now synced! The next step is to customize the plugin's output to match your personal workflow. We highly recommend reviewing the following guides:
 
