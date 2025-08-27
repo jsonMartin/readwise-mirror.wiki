@@ -17,24 +17,6 @@ File tracking is the mechanism the plugin uses to uniquely identify each item fr
 > [!IMPORTANT]
 > File tracking works **across your entire vault**. If you move a tracked note out of the Readwise library folder, the plugin will still find and overwrite it during the next sync. To stop a note from being tracked, you must manually remove the tracking property (e.g., `uri`) from its frontmatter.
 
-### Processing Logic Explained
-
-The plugin's behavior changes depending on whether file tracking is enabled.
-
-#### With File Tracking (Recommended)
-
-1.  **Existing files with a matching `highlights_url`**:
-    *   The plugin finds the note with the matching URL, no matter its current filename or location, and updates its content and frontmatter.
-
-2.  **Filename collision (different `highlights_url` but same desired filename)**:
-    *   If two different Readwise items would result in the same filename (e.g., two articles with the same title), the plugin creates the first note with the normal filename and appends a unique hash to the second filename to prevent it from overwriting the first.
-    *   Example: `My Article.md` and `My Article-a1b2c3d.md`.
-
-#### Without File Tracking
-
-*   The plugin relies solely on matching filenames. If you change a title in Readwise, the plugin will see it as a completely new item and create a new file, resulting in duplicates.
-*   This mode is not recommended and should only be used if you have a specific reason to avoid adding tracking keys to your frontmatter.
-
 ---
 
 ## Customizing Filenames
@@ -96,3 +78,54 @@ Since colons (`:`) are not allowed in filenames on most operating systems, the p
 
 *   **Example Title:** `My Book: A Great Story`
 *   **With `⁝` as the replacement:** `My Book⁝ A Great Story.md`
+
+---
+
+### Processing Logic Explained
+
+The plugin's behavior changes depending on whether file tracking is enabled.
+
+#### With File Tracking (Recommended)
+
+1.  **Existing files with a matching `highlights_url`**:
+    *   The plugin finds the note with the matching URL, no matter its current filename or location, and updates its content and frontmatter.
+
+2.  **Filename collision (different `highlights_url` but same desired filename)**:
+    *   If two different Readwise items would result in the same filename (e.g., two articles with the same title), the plugin creates the first note with the normal filename and appends a unique hash to the second filename to prevent it from overwriting the first.
+    *   Example: `My Article.md` and `My Article-a1b2c3d.md`.
+
+#### Without File Tracking
+
+*   The plugin relies solely on matching filenames. If you change a title in Readwise, the plugin will see it as a completely new item and create a new file, resulting in duplicates.
+*   This mode is not recommended and should only be used if you have a specific reason to avoid adding tracking keys to your frontmatter.
+
+
+#### For tracked files (file tracking enabled)
+
+1. **Existing files with matching `highlights_url`**
+
+   ```shell
+   📄 "My Article.md" (primary, matching highlights_url)
+   └── Updates content and frontmatter
+   📄 "Same Article.md" (duplicate, matching highlights_url)
+   └── Either deleted or marked as duplicate: true
+   ```
+
+2. **Filename collision (different `highlights_url` but same filename)**
+
+   ```shell
+   📄 "My Article.md" (existing file)
+   📄 "My Article <hash>.md" (new file)
+   └── Creates new file with hash suffix
+   ```
+
+#### For untracked files (file tracking Disabled)
+
+When multiple files share the same path:
+
+```shell
+📄 "My Article.md" (first file)
+📄 "My Article <hash1>.md" (second file)
+📄 "My Article <hash2>.md" (third file)
+└── First file keeps original name, others get unique hashes added to it.
+```
