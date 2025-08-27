@@ -158,17 +158,17 @@ When multiple files share the same path:
 
 # Changing the name of the tracking property
 
-Proceed as follows if you change your mind about the (default) name of the tracking property:
+Although not recommended, it is possible to change the tracking property from one name to another. Proceed as follows if you change your mind about the (default) name of the tracking property:
 
 1. Backup your Vault
-2. Enable frontmatter and add a new line with the desired new property name (`rwid` in our example)
+2. Optional but highly recommended: Install the "Linter" plugin in Obsidian and run "Lint" on the "Readwise library" folder in your Vault. This will help identify all notes which have invalid frontmatter / properties. Fix those errors. 
+3. Enable frontmatter in the Readwise mirror settings and add the desired new property name / value pair as a separate line in the Frontmatter template (The new property name is `rwid` in our example. The value after the colon must always be `{{ highlights_url }}`):
 ```yaml
    ---
    rwid: {{ highlights_url }}
    ---
 ```
-3. Install the "Linter" plugin in Obsidian and run "Lint" on the "Readwise library" folder in your Vault. This will help identify all notes which have invalid frontmatter / properties. Fix those errors. 
 4. Run "Update current note" with a note to verify that the new tracking property is properly added and that the old property is kept. In our example, our note would have both `uri` and `rwid` with identical values in its frontmatter. If not, any further steps risk messing up with your Readwise library.
-5. Run "Update all readwise note frontmatter" on your Vault to update *all* notes in your Readwise library with the new property (Do some tests, 
-6. Change the tracking property in the settings to the new name (in our example: `rwid`) and remove the line you added from the frontmatter template
+5. Run "Update all readwise note frontmatter" on your Vault to update *all* notes in your Readwise library with the new property (Do some tests, possibly run Lint again)
+6. Change the tracking property under the „File tracking and naming“ settings tab of the Readwise plugin to the new name (in our example from `uri` `rwid`), and remove the line from the frontmatter template which you added under step 2.
 7. Optionally: run "Update all readwise note frontmatter" to remove the old property or remove it via another means (Linter can also remove individual frontmatter fields)
