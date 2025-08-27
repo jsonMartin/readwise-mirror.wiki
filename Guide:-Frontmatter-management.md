@@ -2,11 +2,11 @@ Readwise Mirror provides powerful tools to manage the frontmatter (also called "
 
 All advanced frontmatter features **require File Tracking to be enabled**.
 
-## How Frontmatter Updates Work
+# How Frontmatter Updates Work
 
 The **"Update frontmatter"** setting controls how the plugin handles existing frontmatter during a sync.
 
-### When Enabled (Recommended)
+## When Enabled (Recommended)
 
 This is the "merge" or "update" mode.
 *   The plugin will update the values for any fields defined in your frontmatter template.
@@ -33,7 +33,7 @@ This is the "merge" or "update" mode.
     ---
     ```
 
-### When Disabled
+## When Disabled
 
 This is the "overwrite" mode.
 *   The plugin will **completely delete** the existing frontmatter and replace it with the newly generated frontmatter from your template.
@@ -42,7 +42,7 @@ This is the "overwrite" mode.
 
 ---
 
-## Frontmatter Protection
+# Frontmatter Protection
 
 Frontmatter protection provides a more granular way to prevent specific fields from being overwritten, even when "Update frontmatter" is enabled. This is perfect for fields that you intend to manage manually after the first sync.
 
@@ -52,7 +52,7 @@ Frontmatter protection provides a more granular way to prevent specific fields f
 *   Protecting `tags` if you prefer to manage them in Obsidian rather than Readwise.
 *   Protecting a `connections` field that you use to link to other notes (making robust linking *from* Readwise notes to other notes in your Vault possible).
 
-### How to Use Frontmatter Protection
+## How to Use Frontmatter Protection
 
 1.  Enable **"Protect frontmatter fields"** in the settings.
 2.  Enter the names of the fields you want to protect in the text box, one per line. For example:
@@ -70,7 +70,7 @@ Frontmatter protection provides a more granular way to prevent specific fields f
 
 ---
 
-## Standalone Command: Update All Frontmatter
+# Standalone Command: Update All Frontmatter
 
 **Command:** `Update all readwise note frontmatter`
 
@@ -81,7 +81,7 @@ This is extremely useful when you:
 *   Want to change the format of an existing field (e.g., change a date format).
 *   Don't want to wait for a full content sync to update your metadata.
 
-### How it Works
+## How it Works
 *   The command scans your vault for notes with a Readwise tracking key.
 *   For each note found, it fetches the latest metadata from Readwise.
 *   It then applies your current frontmatter template and protection rules, saving the changes to the file.
