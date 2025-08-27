@@ -30,11 +30,10 @@ There are a number of reasons why File tracking is an essential feature of the R
 
 ---
 
-Once enabled, an additional setting to enable or disable updates to a note's file name and three additional commands become available to the user.
+Once enabled, an additional setting to enable or disable updates to a note's file name and two additional commands become available to the user.
 
-- `Update current note`: Update the currently selected note based on the Readwise tracking property. Pro tip: You can use this command to quickly test how changes to templates or the file name properties (see below) will impact your notes before you go and rebuild your entire Readwise Library in your Vault.
+- `Update current note`: Update the currently selected note based on the Readwise tracking property. Pro tip: You can use this command to quickly test how changes to templates or the file name properties (see below) will impact your notes before you go and rebuild your entire Readwise Library in your vault.
 - `Update all readwise note frontmatter`: Scan all notes in your Readwise library folder and update their frontmatter according to your current frontmatter template and protection settings, without changing the note content or filename. This is useful after changing your frontmatter template or protection settings.
-- `Adjust Filenames to current settings`: Clean up filenames of existing notes in your Readwise library folder based on current filename settings (whitespace removal and slugify only for the time being)
 
 # Update file names on sync
 
@@ -44,7 +43,13 @@ When the **File name update on sync** toggle is on, the plugin will update a not
 - When you run **Sync new highlights** and the note is included in the update
 - When you run the **Update current note**
 
-This setting requires file tracking to be enabled. Otherwise, the filename of a note will remain stable across syncs, even if you change the settings related to filenames. Keeping this off might be of relevance if your workflow requires stable file names in your Obsidian Vault.
+Otherwise, the filename of a note will remain stable across syncs, even if you change the settings related to filenames. Keeping this off might be of relevance if your workflow requires stable file names in your Obsidian vault.
+
+Enabling this setting also enables the following command in Obsidian:
+
+- `Adjust Filenames to current settings`: Clean up filenames of existing notes in your Readwise library folder based on current filename settings (whitespace removal and slugify only for the time being)
+
+This setting requires file tracking to be enabled.
 
 # Customizing Filenames
 
