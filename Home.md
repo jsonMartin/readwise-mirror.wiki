@@ -11,6 +11,8 @@ The plugin can be configured via numerous settings and has different, advanced f
 *   [**Guide: Templating**](https://github.com/jsonMartin/readwise-mirror/wiki/Templating-guide): Format your notes exactly how you want them.
 *   [**Guide: Advanced Frontmatter Management**](https://github.com/jsonMartin/readwise-mirror/wiki/Frontmatter-management): Advanced features for a better experience in Obsidian.
 
+You also might want to check out some of the advanced [**Recipes**](https://github.com/jsonMartin/readwise-mirror/wiki/Recipes:-Advanced-use-of-the-Readwise-mirror-plugin) to make the best use of the plugin. 
+
 ## Commands
 
 Once installed and configured, the plugin offers the following commands in Obsidian: 
