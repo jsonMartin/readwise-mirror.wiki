@@ -81,11 +81,11 @@ Since colons (`:`) are not allowed in filenames on most operating systems, the p
 
 ---
 
-### Processing Logic Explained
+## Processing Logic Explained
 
-The plugin's behavior changes depending on whether file tracking is enabled.
+As outlined above, a number of factors define how the filename of a note created from a Readwise item is computed. One key element is that the plugin's behavior changes depending on whether file tracking is enabled.
 
-#### With File Tracking (Recommended)
+### With File Tracking (Recommended)
 
 1.  **Existing files with a matching `highlights_url`**:
     *   The plugin finds the note with the matching URL, no matter its current filename or location, and updates its content and frontmatter.
@@ -94,13 +94,13 @@ The plugin's behavior changes depending on whether file tracking is enabled.
     *   If two different Readwise items would result in the same filename (e.g., two articles with the same title), the plugin creates the first note with the normal filename and appends a unique hash to the second filename to prevent it from overwriting the first.
     *   Example: `My Article.md` and `My Article-a1b2c3d.md`.
 
-#### Without File Tracking
+### Without File Tracking
 
 *   The plugin relies solely on matching filenames. If you change a title in Readwise, the plugin will see it as a completely new item and create a new file, resulting in duplicates.
 *   This mode is not recommended and should only be used if you have a specific reason to avoid adding tracking keys to your frontmatter.
 
 
-#### For tracked files (file tracking enabled)
+### For tracked files (file tracking enabled)
 
 1. **Existing files with matching `highlights_url`**
 
@@ -119,7 +119,7 @@ The plugin's behavior changes depending on whether file tracking is enabled.
    └── Creates new file with hash suffix
    ```
 
-#### For untracked files (file tracking Disabled)
+### For untracked files (file tracking Disabled)
 
 When multiple files share the same path:
 
