@@ -171,7 +171,7 @@ The `date` filter uses [`moment.js`](https://momentjs.com/docs/#/displaying/form
 **Result:**
 `Date Highlighted: February 18th, 2024`
 
-#### Author parser
+### Author parser
 
 The plugin will split the authors from Readwise into an array of individual author names which can then be used in your templates as you wish.
 
