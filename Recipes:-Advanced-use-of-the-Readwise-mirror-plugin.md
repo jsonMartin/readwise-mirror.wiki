@@ -3,13 +3,13 @@ This is a selection of small recipes to show what's possible with the Readwise m
 
 # Creating persistent and protected links from your Readwise notes
 
-Changes to notes in Obsidian risk being overwritten when a change to an item in Readwise is made. This complicated a number of things, including safely creating links from Readwise notes in Obsidian to other notes.
+Changes to notes in Obsidian are overwritten during a sync whenever a change is made to an item in Readwise. This complicates a number of things, including safely creating links from Readwise notes in Obsidian to other notes.
 
-By using the plugin's frontmatter protection, you can nevertheless weave the web of Obsidian notes safely, and confidently. Simply enable frontmatter management and add a `connections` property (you can name it differently) as a protected field. 
+By using the plugin's frontmatter protection feature, you can weave the web of Obsidian notes safely, and confidently. Simply enable frontmatter management and add a `connections` property (you can name it differently) as a protected field. 
 
 <img width="791" height="429" alt="image" src="https://github.com/user-attachments/assets/0b4d501a-5777-448b-9b23-127b8205d42d" />
 
-Make sure the property type is defined as a list in Obsidian. Change this by clicking the property's icon in a note:
+If you want to add multiple links, make sure the property type is defined as a list in Obsidian. Change this by clicking the property's icon in a note:
 <img width="791" height="429" alt="image" src="https://github.com/user-attachments/assets/5d359ed1-9f35-4af3-9293-fc044e278b7f" />
 
 Now you can manually add links to this property. Since the property is protected, it won't be overwritten by the Readwise mirror plugin when the note changes. 
