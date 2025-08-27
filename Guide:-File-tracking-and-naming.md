@@ -11,7 +11,7 @@ File tracking and naming settings are found in the settings tab with the same na
 File tracking is the mechanism the plugin uses to uniquely identify each item from your Readwise library. When enabled, the plugin embeds a unique Readwise URL (`highlights_url`) into each note's frontmatter under a dedicated (customisable) frontmatter property name. As this URL is unique to each Readwise item, it can be used to link a note in Obsidian back to Readwise. 
 
 >[!IMPORTANT]
->Due to legacy reasons, File tracking is currently disabled on default. It is hiwever highly recommended that you enable File tracking immediately after installing the plugin.
+>Due to legacy reasons, File tracking is currently disabled on default. It is however highly recommended that you enable File tracking immediately after installing the plugin.
 
 >[!WARNING]
 >Without precautions and a manual migration process, file tracking and links back to Readwise **will** break if you change the tracking property name after your Readwise library has been synced at least once. Please consult the section on changing the tracking property below if you wish to change it anyway.
