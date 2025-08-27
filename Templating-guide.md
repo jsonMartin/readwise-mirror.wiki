@@ -171,6 +171,39 @@ The `date` filter uses [`moment.js`](https://momentjs.com/docs/#/displaying/form
 **Result:**
 `Date Highlighted: February 18th, 2024`
 
+#### Author parser
+
+The plugin will split the authors from Readwise into an array of individual author names which can then be used in your templates as you wish.
+
+The `author` field with the following value `John Doe, Jane Smith, and Homer Simpson` would be split into an array consiting of `[ 'John Doe', 'Jane Smith', 'Homer Simpson']`. You can then use other `nunjucks` filters, including `join()`, to rebuild a string in your template.
+
+For example the following frontmatter and heading template  
+
+```markdown+nunjucks
+---
+author: [ {{ author | join(', ') }} ]
+---
+
+...
+
+Author: [[{{ author | join(']], [[') }}]]
+```
+
+Would render as
+
+```markdown
+---
+author: [ 'John Doe', 'Jane Smith', 'Homer Simpson' ]
+---
+
+...
+
+Author: [[John Doe]], [[Jane Smith]], [[Homer Simpson]]
+```
+
+>[!NOTE]
+>This will not work for authors that are stored in Readwise in the scientific notation (Last, First). If you end up having such cases stored in your Readwise library, it is best to manually correct them at the source or in Readwise and sync again to Obsidian.
+
 ---
 
 ## Practical Template Examples
@@ -218,3 +251,8 @@ uri: {{ highlights_url }}
 ***
 ```
 
+---
+
+### Template limitations
+
+The templating is based on the [`nunjucks`](https://mozilla.github.io/nunjucks/templating.html) templating library and thus shares its limitations.
