@@ -1,5 +1,3 @@
-# Guide: Advanced Frontmatter Management
-
 Readwise Mirror provides powerful tools to manage the frontmatter (also called "properties") of your notes. This allows you to integrate your Readwise library with other plugins and workflows without losing your manual edits during syncs.
 
 All advanced frontmatter features **require File Tracking to be enabled**.
