@@ -40,7 +40,7 @@ Luckily, the templating engine used in Readwise mirror allows us to create prope
 
 If you use the following code in your Frontmatter template in Readwise mirror, the `cover` property will only be set in a note if its Readwise item has a properly set cover image.
 
-```markdown+nunjucks
+```nunjucks
 {%- set re = r/readwise-assets\.s3\.amazonaws\.com\/static\/images/g %}
 {%- if cover_image_url and not re.test(cover_image_url) %}
 cover: {{ cover_image_url }}
