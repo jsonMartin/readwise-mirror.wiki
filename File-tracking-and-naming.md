@@ -15,7 +15,7 @@ File tracking is the mechanism the plugin uses to uniquely identify each item fr
 3.  **Enables Advanced Features:** Powerful features like Frontmatter Protection and the "Update all frontmatter" command depend on file tracking to work correctly.
 
 > [!IMPORTANT]
-> File tracking works **across your entire vault**. If you move a tracked note out of the Readwise library folder, the plugin will still find and overwrite it during the next sync. To stop a note from being tracked, you must manually remove the tracking property (e.g., `uri`) from its frontmatter.
+> File tracking currently works **across your entire vault**. If you move a tracked note out of the Readwise library folder, the plugin will still find and overwrite it during the next sync. To stop a note from being tracked, you must manually remove the tracking property (e.g., `uri`) from its frontmatter.
 
 ---
 
