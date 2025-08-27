@@ -156,7 +156,7 @@ When multiple files share the same path:
 └── First file keeps original name, others get unique hashes added to it.
 ```
 
-## Changing the name of the tracking property
+# Changing the name of the tracking property
 
 Proceed as follows if you change your mind about the (default) name of the tracking property:
 
