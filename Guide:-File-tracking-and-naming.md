@@ -162,7 +162,8 @@ Although not recommended, it is possible to change the tracking property from on
 
 1. Backup your Vault
 2. Optional but highly recommended: Install the "Linter" plugin in Obsidian and run "Lint" on the "Readwise library" folder in your Vault. This will help identify all notes which have invalid frontmatter / properties. Fix those errors. 
-3. Enable frontmatter in the Readwise mirror settings and add the desired new property name / value pair as a separate line in the Frontmatter template (The new property name is `rwid` in our example. The value after the colon must always be `{{ highlights_url }}`):
+3. Only needed of not enabled already: Enable frontmatter in the Readwise mirror settings
+4. Add the desired new property name / value pair as a separate line in the Frontmatter template (The new property name is `rwid` in our example. The value after the colon must always be `{{ highlights_url }}`):
 ```yaml
    ---
    rwid: {{ highlights_url }}
