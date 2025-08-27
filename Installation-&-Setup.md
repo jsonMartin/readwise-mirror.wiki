@@ -22,14 +22,25 @@ This is the simplest and most direct way to install the plugin.
 
 Use this method if you want to install a specific version or a pre-release that is not yet available in the community browser.
 
-1.  Navigate to the [**latest release page**](https://github.com/jsonMartin/readwise-mirror/releases/latest) on GitHub.
-2.  Download the `main.js`, `manifest.json`, and `styles.css` files from the "Assets" section.
-3.  In your Obsidian vault, go to the `.obsidian/plugins/` directory. If this folder doesn't exist, create it.
-4.  Create a new folder inside `plugins` named `readwise-mirror`.
-5.  Move the three downloaded files into this new `readwise-mirror` folder.
-6.  Restart Obsidian.
-7.  In **Settings** -> **Community plugins**, find "Readwise Mirror" and enable it.
+#### Using BRAT for Beta Testing
 
+The current recommended way to test beta features is by using BRAT:
+
+1. Install the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin in Obsidian
+2. Open BRAT settings and add the beta repository:
+   - Click "Add Beta Plugin"
+   - Enter `jsonMartin/readwise-mirror`
+   - Select the preferred (pre-)release or `latest` in the version dropdown (available from BRAT `1.1.0`)
+   - Click "Add Plugin"
+
+#### Fully Manual Download
+
+- Browse to [releases](https://github.com/jsonMartin/readwise-mirror/releases)
+- Download `main.js` and `manifest.json` of the latest release
+- Create a `readwise-mirror` subdirectory in your Obsidian plug-in directory (in `.obsidian/plugins` in your Obsidian vault)
+- Move the two downloaded files there
+- In Obsidian, go to Settings, scroll down to Community Plug-ins, and activate it.
+  - If it refuses to activate with an error message, open the developer console (with Ctrl-Shift-I) and check for error messages.
 ---
 
 ## Initial Setup: Authentication and First Sync
@@ -57,4 +68,18 @@ The sync process will begin. Depending on the size of your library, this may tak
 
 Before you start customizing templates, it's a good idea to review these core settings.
 
-*   **Readwise library folder:** This defines the folder where all your synced notes will be saved. The default is `Readwise`.
+*   **Readwise library folder:** This defines the folder where all your synced notes will be saved. The default is `Readwise`. You can change this to fit your vault's structure (e.g., `_sources/readwise`).
+
+*   **Sync on startup:** If enabled, the plugin will automatically check for new highlights every time you open Obsidian.
+
+*   **Filter by Tag:** You can specify one or more tags (comma-separated) to sync only the items from Readwise that have those tags. This is useful for selectively importing a subset of your library.
+
+*   **Debug mode:** If you encounter issues, enabling this option will write a detailed log to the developer console, which can help with troubleshooting.
+
+## What's Next?
+
+Your library is now synced! The next step is to customize the plugin's output to match your personal workflow. We highly recommend reviewing the following guides:
+
+*   [**Guide: File Tracking & Naming**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-File-Tracking-&-Naming): Learn how to configure filenames and prevent broken links.
+*   [**Guide: Templating**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating): Master the templates to format your notes exactly how you want them.
+*   [**Guide: Advanced Frontmatter Management**](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Advanced-Frontmatter-Management): Protect your manual edits and manage metadata like a pro.
