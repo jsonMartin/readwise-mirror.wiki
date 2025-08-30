@@ -29,6 +29,10 @@ There are a number of reasons why File tracking is an essential feature of the R
 > The tracking field will automatically be added to a note's frontmatter, independent of the "Frontmatter" settings. File tracking currently works **across your entire vault**. If you move a tracked note out of the Readwise library folder, the plugin will still find and overwrite it during the next sync. To stop a note from being tracked, you must manually remove the tracking property (e.g., `uri`) from its frontmatter. It is planned to change this such that only notes within the Readwise library folder are considered.
 
 ---
+## File tracking settings
+
+<img width="831" height="337" alt="image" src="https://github.com/user-attachments/assets/4dfaa39a-4b18-4643-b9c1-e924621e4729" />
+
 
 Once enabled, an additional setting to enable or disable updates to a note's file name and two additional commands become available to the user.
 
