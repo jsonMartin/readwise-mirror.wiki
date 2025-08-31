@@ -34,16 +34,24 @@ There are a number of reasons why File tracking is an essential feature of the R
 
 ![Readwise mirror file tracking settings](https://github.com/user-attachments/assets/4dfaa39a-4b18-4643-b9c1-e924621e4729)
 
-Once enabled, an additional setting to enable or disable updates to a note's file name and two additional commands become available to the user.
+- **Enable file tracking**: Enabling this setting allows the plugin to link synced notes with the Readwise item in your Readwise account (<https://readwise.io>). *Highly recommended* and necessary for advanced features (Default: *off*).
+  - **Tracking property**: The plugin uses a frontmatter *key:value* pair (also called *property*) to keep track of the notes Readwise item. It also serves as a handy way to directly open the Readwise item on <https://readwise.io>. Normally there is no need to change this setting unless you want to use the default property name for another purpose in your vault (Default: *`uri`*).
+  - **Track across vault**: If enabled, the plugin will try to find synced Readwise notes across your vault. This allos you to move notes out of the Readwise library folder defined under General settings and still keep them updated there (Default: *off*).
+  - **Remove duplicate files**: In case multiple notes linking to the same Readwise item exist, the plugin will mark them with a property `duplicate: true`. If you enable this setting, the plugin will delete all but one notes instead. *Use with care* (Default: *off*).
 
-- `Update current note`: Update the currently selected note based on the Readwise tracking property. Pro tip: You can use this command to quickly test how changes to templates or the file name properties (see below) will impact your notes before you go and rebuild your entire Readwise Library in your vault.
-- `Update all readwise note frontmatter`: Scan all notes in your Readwise library folder and update their frontmatter according to your current frontmatter template and protection settings, without changing the note content or filename. This is useful after changing your frontmatter template or protection settings.
+Once File tracking is enabled, an additional setting to enable updates to notes' file names and two additional commands become available to the user.
+
+- **Update current note**: Update the currently selected note based on the Readwise tracking property. Pro tip: You can use this command to quickly test how changes to templates or the file name properties (see below) will impact your notes before you go and rebuild your entire Readwise Library in your vault.
+- **Update all readwise note frontmatter**: Scan all notes in your Readwise library folder and update their frontmatter according to your current frontmatter template and protection settings, without changing the note content or filename. This is useful after changing your frontmatter template or protection settings.
+
+>[!WARNING]
+>If you enable tracking across your vault, move notes, and then disable tracking across the vault again, you will end up with a new Readwise note being created in your Readwise library. The plugin will only look for tracked notes in the Readwise library and since it won't find (existing, but moved) notes there, it will recreate them in their corresponding category folder.
 
 # Update file names on sync
 
 ![Update file names on sync](https://github.com/user-attachments/assets/59b0d40d-c982-45d7-9106-cbc4a5ad6be4)
 
-When the **File name update on sync** toggle is on, the plugin will update a note's file name to the current filename settings (below) as soon as a specific note is synced/updated in Obsidian:
+When the **File name updates** toggle is on, the plugin will update a note's file name to the current filename settings (below) as soon as a specific note is synced/updated in Obsidian:
 
 - When you download the full library with **Download entire Readwise library (force)**
 - When you run **Sync new highlights** and the note is included in the update
@@ -51,9 +59,21 @@ When the **File name update on sync** toggle is on, the plugin will update a not
 
 Otherwise, the filename of a note will remain stable across syncs, even if you change the settings related to filenames. Keeping this off might be of relevance if your workflow requires stable file names in your Obsidian vault.
 
+File name updates can be customized quite extensively with the following additional settings (explained in detail below):
+
+- **Use custom filename templates**: Use a filename template to define the file name of a note based on the same fields and variables [available in the Frontmatter and Heading templates](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating). This is very powerful and can be used for different use cases (Default: **off**).
+  - **Filename template**: Your filename template. (Default: *`{{title}}`*)
+- **Colon replacement in filenames**: What character to use instead of the ":" (colon) character in filenames (Default: *-*).
+- **Use slugify for filenames**: An URL slug is the part of a web address that identifies a specific page, typically found at the end of the URL. By enabling this setting, the plugin will create a "slug" for each synced note (Default: *off*).
+  - **Slugify separator**: what character to use between words in the slug (Default: *-*).
+  - **Slugify lowercase**: whether to convert all slugs to lowercase (Default: *off*).
+
+>[!TIP]
+>If you enable custom filenames, an good way to test this is to use the "**Update current note**" command with a Readwise note. This way, you can validate the result of your filename template before updating your whole library.
+
 Enabling this setting also enables the following command in Obsidian:
 
-- `Adjust Filenames to current settings`: Clean up filenames of existing notes in your Readwise library folder based on current filename settings (whitespace removal and slugify only for the time being)
+- **Adjust Filenames to current settings**: Clean up filenames of existing notes in your Readwise library folder based on current filename settings (whitespace removal and slugify only for the time being)
 
 This setting requires file tracking to be enabled.
 
@@ -63,7 +83,7 @@ When **File name update on sync** is enabled, you can further define a custom fi
 
 ## Basic Template Variables
 
-You can use any of the [Document Variables](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating#template-variables) in your template. The most common are:
+You can use most of the [Document Variables](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating#template-variables) in your template. The most common are:
 
 | Variable | Description |
 |---|---|
