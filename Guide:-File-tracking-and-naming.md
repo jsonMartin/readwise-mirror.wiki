@@ -41,6 +41,8 @@ Once enabled, an additional setting to enable or disable updates to a note's fil
 
 # Update file names on sync
 
+![Update file names on sync](https://github.com/user-attachments/assets/59b0d40d-c982-45d7-9106-cbc4a5ad6be4)
+
 When the **File name update on sync** toggle is on, the plugin will update a note's file name to the current filename settings (below) as soon as a specific note is synced/updated in Obsidian:
 
 - When you download the full library with **Download entire Readwise library (force)**
