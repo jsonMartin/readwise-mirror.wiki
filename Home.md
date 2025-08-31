@@ -20,7 +20,7 @@ Once installed and configured, the plugin offers the following commands in Obsid
 * **Sync new highlights**: Download all new highlights since previous update
 * **Download entire Readwise library (force)** : Forces a full download of all content from Readwise
 * **Update all Readwise note frontmatter**: Scan all notes in your Readwise library folder and update their frontmatter according to your current frontmatter template and protection settings, without changing the note content or filename. This is useful after changing your frontmatter template or protection settings. Command is only available if file tracking and frontmatter are enabled.
-* **Update current note**: Update the currently selected note based on the Readwise tracking property. Command is only available for notes in the Readwise Library folder and when file tracking is enabled.
+* **Update current note**: Update the currently selected note based on the Readwise tracking property. Command is only available when file tracking is enabled.
 
 ## Special commands
 
