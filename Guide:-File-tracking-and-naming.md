@@ -8,10 +8,10 @@ File tracking and naming settings are found in the settings tab with the same na
 
 # What is File tracking?
 
-File tracking is the mechanism the plugin uses to uniquely identify each item from your Readwise library. When enabled, the plugin embeds a unique Readwise URL (`highlights_url`) into each note's frontmatter under a dedicated (customisable) frontmatter property name. As this URL is unique to each Readwise item, it can be used to link a note in Obsidian back to Readwise.
-
 >[!IMPORTANT]
 >Due to legacy reasons, File tracking is currently disabled on default. It is however highly recommended that you enable File tracking immediately after installing the plugin.
+
+File tracking is the mechanism the plugin uses to uniquely identify each item from your Readwise library. When enabled, the plugin embeds a unique Readwise URL (`highlights_url`) into each note's frontmatter under a dedicated (customisable) frontmatter property name. As this URL is unique to each Readwise item, it can be used to link a note in Obsidian back to Readwise.
 
 >[!WARNING]
 >Without precautions and a manual migration process, file tracking and links back to Readwise **will** break if you change the tracking property name after your Readwise library has been synced at least once. Please consult the section on changing the tracking property below if you wish to change it anyway.
@@ -29,10 +29,10 @@ There are a number of reasons why File tracking is an essential feature of the R
 > The tracking field will automatically be added to a note's frontmatter, independent of the "Frontmatter" settings. File tracking currently works **across your entire vault**. If you move a tracked note out of the Readwise library folder, the plugin will still find and overwrite it during the next sync. To stop a note from being tracked, you must manually remove the tracking property (e.g., `uri`) from its frontmatter. It is planned to change this such that only notes within the Readwise library folder are considered.
 
 ---
+
 ## File tracking settings
 
-<img width="831" height="337" alt="image" src="https://github.com/user-attachments/assets/4dfaa39a-4b18-4643-b9c1-e924621e4729" />
-
+![Readwise mirror file tracking settings](https://github.com/user-attachments/assets/4dfaa39a-4b18-4643-b9c1-e924621e4729)
 
 Once enabled, an additional setting to enable or disable updates to a note's file name and two additional commands become available to the user.
 
@@ -57,7 +57,7 @@ This setting requires file tracking to be enabled.
 
 # Customizing Filenames
 
-When **File name update on sync** is enabled, you can further define a custom filename template using Nunjucks variables. The filename will be sanitized, and illegal characters will be removed. 
+When **File name update on sync** is enabled, you can further define a custom filename template using Nunjucks variables. The filename will be sanitized, and illegal characters will be removed.
 
 ## Basic Template Variables
 

@@ -6,39 +6,39 @@ The templating system works by combining templates, variables, and filters:
 
 #### 1. Templates: The Blueprint
 
-*   **Function:** A template defines the structure and layout of the Obsidian notes this plugin generates from each Readwise item that is synced. It contains a mix of static text (like headings) and dynamic placeholders for your Readwise data. The plugin uses three templates which are combined to create a single note.
+* **Function:** A template defines the structure and layout of the Obsidian notes this plugin generates from each Readwise item that is synced. It contains a mix of static text (like headings) and dynamic placeholders for your Readwise data. The plugin uses three templates which are combined to create a single note.
 
-*   **Application:** The plugin builds each note in a specific order:
-    1.  First, the **Frontmatter Template** is processed to create the note's metadata.
-    2.  Next, the **Header Template** is processed to create the top section of the note's body.
-    3.  Finally, the plugin loops through every highlight and applies the **Highlight Template** once for each, appending the results in order.
+* **Application:** The plugin builds each note in a specific order:
+    1. First, the **Frontmatter Template** is processed to create the note's metadata.
+    2. Next, the **Header Template** is processed to create the top section of the note's body.
+    3. Finally, the plugin loops through every highlight and applies the **Highlight Template** once for each, appending the results in order.
 
 #### 2. Variables: The Data Placeholders
 
-*   **Function:** A variable is a placeholder that represents a specific piece of data from your Readwise library, such as a book's title or the text of a highlight.
+* **Function:** A variable is a placeholder that represents a specific piece of data from your Readwise library, such as a book's title or the text of a highlight.
 
-*   **Application:** You insert a variable into a template using double curly braces: `{{ variable_name }}`. During a sync, the plugin replaces this placeholder with the actual data.
-    *   **Example:** The variable `{{ title }}` is replaced by the book's title, such as `The Psychology of Money`.
+* **Application:** You insert a variable into a template using double curly braces: `{{ variable_name }}`. During a sync, the plugin replaces this placeholder with the actual data.
+  * **Example:** The variable `{{ title }}` is replaced by the book's title, such as `The Psychology of Money`.
 
 #### 3. Filters: The Data Formatters
 
-*   **Function:** A filter is a special function that modifies the content of a variable before it is placed in the final note. Filters are used for formatting, such as changing a date's appearance or ensuring text is correctly quoted. They do not change your original data in Readwise, only how it is displayed in Obsidian.
+* **Function:** A filter is a special function that modifies the content of a variable before it is placed in the final note. Filters are used for formatting, such as changing a date's appearance or ensuring text is correctly quoted. They do not change your original data in Readwise, only how it is displayed in Obsidian.
 
-*   **Application:** You apply a filter to a variable using the pipe symbol (`|`). This "pipes" the variable's content through the filter to transform it.
+* **Application:** You apply a filter to a variable using the pipe symbol (`|`). This "pipes" the variable's content through the filter to transform it.
 
-    *   **Example:** To format a timestamp into a simple date:
-        *   **Variable:** `{{ last_highlight_at }}`
-        *   **Raw Data:** `2024-02-18T10:00:00Z`
-        *   **Template Code:** `{{ last_highlight_at | date("YYYY-MM-DD") }}`
-        *   **Final Output:** `2024-02-18`
+  * **Example:** To format a timestamp into a simple date:
+    * **Variable:** `{{ last_highlight_at }}`
+    * **Raw Data:** `2024-02-18T10:00:00Z`
+    * **Template Code:** `{{ last_highlight_at | date("YYYY-MM-DD") }}`
+    * **Final Output:** `2024-02-18`
 
 ## Template Types
 
 You can customize three distinct parts of each note, which are combined to create the final file.
 
-1.  **Frontmatter Template:** Controls the note's metadata (also called "properties" in Obsidian). This section is at the very top of the file and must be valid YAML.
-2.  **Header Template:** Defines the top section of the note's body. This is the perfect place for displaying cover images, titles, authors, and other metadata you want to see in the note content itself.
-3.  **Highlight Template:** Formats each individual highlight and its associated notes. This template is rendered once for every highlight in the document and appended in order.
+1. **Frontmatter Template:** Controls the note's metadata (also called "properties" in Obsidian). This section is at the very top of the file and must be valid YAML.
+2. **Header Template:** Defines the top section of the note's body. This is the perfect place for displaying cover images, titles, authors, and other metadata you want to see in the note content itself.
+3. **Highlight Template:** Formats each individual highlight and its associated notes. This template is rendered once for every highlight in the document and appended in order.
 
 ---
 
@@ -47,9 +47,11 @@ You can customize three distinct parts of each note, which are combined to creat
 Variables are placeholders for data from Readwise. You can insert them into your templates using `{{ variable_name }}`.
 
 ### Document Variables
+
 These variables are available in the **Frontmatter** and **Header** templates.
 
-#### Metadata
+#### Frontmatter and Header Metadata
+
 | Variable | Description | Example |
 |---|---|---|
 | `id` | The unique ID for the document | `12345` |
@@ -63,6 +65,7 @@ These variables are available in the **Frontmatter** and **Header** templates.
 | `num_highlights` | The total number of highlights | `42` |
 
 #### URLs
+
 | Variable | Description | Example |
 |---|---|---|
 | `highlights_url` | The URL for the item in Readwise | `"https://readwise.io/..."` |
@@ -71,6 +74,7 @@ These variables are available in the **Frontmatter** and **Header** templates.
 | `cover_image_url` | The URL for the cover image | `"https://images-na.ssl-images-amazon.com/..."` |
 
 #### Tags
+
 | Variable | Description | Example |
 |---|---|---|
 | `tags` | Document tags, including the `#` | `"#finance, #psychology"` |
@@ -79,6 +83,7 @@ These variables are available in the **Frontmatter** and **Header** templates.
 | `hl_tags_nohash` | All highlight tags without the `#` | `"'important', 'quote'"` |
 
 #### Timestamps
+
 | Variable | Description | Example |
 |---|---|---|
 | `created` | The date the item was created | `"2023-01-15T12:00:00Z"` |
@@ -86,9 +91,11 @@ These variables are available in the **Frontmatter** and **Header** templates.
 | `last_highlight_at`| The date of the most recent highlight | `"2024-02-18T10:00:00Z"` |
 
 ### Highlight Template Variables
+
 These variables are available **only** inside the **Highlight Template**.
 
 #### Content
+
 | Variable | Description | Example |
 |---|---|---|
 | `text` | The highlighted text | `"The highest form of wealth is..."` |
@@ -96,13 +103,15 @@ These variables are available **only** inside the **Highlight Template**.
 | `color` | The color of the highlight | `"yellow"` |
 
 #### Location & Links
+
 | Variable | Description | Example |
 |---|---|---|
 | `location` | The position reference (e.g., page) | `"Page 42"` |
 | `location_url` | A direct link to the location (e.g., Kindle) | `"kindle://..."` |
 | `url` | A direct link to the highlight on Readwise | `"https://readwise.io/open/..."` |
 
-#### Metadata
+#### Highlight Metadata
+
 | Variable | Description | Example |
 |---|---|---|
 | `id` | The unique ID for the highlight | `"98765"` |
@@ -117,21 +126,25 @@ Filters are functions you can apply to variables to transform their output. The 
 
 | Filter | Description | Example |
 |---|---|---|
-| `bq` | Adds blockquote markers (`>`) to each line of text. | `{{ text | bq }}` |
-| `is_qa`| Returns `true` if a note contains the `.qa` action tag. | `{% if note | is_qa %}` |
-| `qa` | Converts a `.qa` note into a Q&A format. | `{{ note | qa }}` |
-| `date` | Formats a timestamp using Moment.js syntax. | `{{ created | date("YYYY-MM-DD") }}` |
+| `bq` | Adds blockquote markers (`>`) to each line of text. | `{{ text \| bq }}` |
+| `is_qa`| Returns `true` if a note contains the `.qa` action tag. | `{% if note \| is_qa %}` |
+| `qa` | Converts a `.qa` note into a Q&A format. | `{{ note \| qa }}` |
+| `date` | Formats a timestamp using Moment.js syntax. | `{{ created \| date("YYYY-MM-DD") }}` |
 
 ### Blockquote Filter (`bq`)
+
 This filter correctly formats multi-paragraph highlights as a single blockquote in Markdown, preserving line breaks.
 
 **Template:**
+
 ```nunjucks
 > [!quote]
 > {{ text | bq }}
 > — [[{{ authorStr}}]] on page {{ location }}
 ```
+
 **Result:**
+
 ```markdown
 > [!quote]
 > This is the first paragraph of the highlight.
@@ -141,9 +154,11 @@ This filter correctly formats multi-paragraph highlights as a single blockquote 
 ```
 
 ### Q&A Filter (`is_qa` and `qa`)
+
 These filters properly render flashcards created with the `.qa` action tag in Readwise.
 
 **Template:**
+
 ```nunjucks
 {% if note and note | is_qa %}
 **Question:**
@@ -161,6 +176,7 @@ These filters properly render flashcards created with the `.qa` action tag in Re
 ```
 
 ### Date Filter (`date`)
+
 The `date` filter uses [`moment.js`](https://momentjs.com/docs/#/displaying/format/) for robust date formatting.
 
 **Template:**
@@ -213,6 +229,7 @@ Here is one examples to get you started.
 This setup is clean and simple, focusing on basic metadata and clear presentation, using the `qa` filter to format Readies Q&As.
 
 **Frontmatter Template:**
+
 ```nunjucks
 ---
 tags: [readwise, {{ category }}]
@@ -223,6 +240,7 @@ uri: {{ highlights_url }}
 ```
 
 **Header Template:**
+
 ```nunjucks
 # [[{{ title }}]]
 *by [[{{ author | join(']], [[') }}]]*
@@ -232,6 +250,7 @@ uri: {{ highlights_url }}
 ```
 
 **Highlight Template:**
+
 ```nunjucks
 ```nunjucks
 {% if note and note | is_qa %}
