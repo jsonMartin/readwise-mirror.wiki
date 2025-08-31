@@ -26,7 +26,7 @@ INPUT[listSuggester(optionQuery(#permanent_note), optionQuery(#literature_note),
 <!-- remainder of your Header template --> 
 ````
 
-Once added to your notes, this will create an interactive element in your notes. Clicking on "Add new item" will present a suggester list based on the chosen configuration. Any note you select will be added to  the `connections` property. You can remove entries by right clicking (Desktop) or "tap-and-hold" (Mobile) on the item.
+Once added to your notes, this will create an interactive element in your notes. Clicking on "Add new item" will present a suggester list based on the chosen configuration. Any note you select will be added to the `connections` property. You can remove entries by right-clicking (Desktop) or "tap-and-hold" (Mobile) on the item.
 
 ![Interactive meta-bind element](https://github.com/user-attachments/assets/1c6bdf14-b62c-46d2-abbe-35c1ce07152e)
 
