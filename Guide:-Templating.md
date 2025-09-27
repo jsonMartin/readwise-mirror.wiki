@@ -218,6 +218,38 @@ Author: [[John Doe]], [[Jane Smith]], [[Homer Simpson]]
 >[!NOTE]
 >This will not work for authors that are stored in Readwise in the scientific notation (Last, First). If you end up having such cases stored in your Readwise library, it is best to manually correct them at the source or in Readwise and sync again to Obsidian.
 
+### Author Name Normalization Filter (`normalize_author`)
+
+This filter helps standardize author names by removing common honorifics and titles, making them more consistent for linking and organization.
+
+#### What it does
+
+* Removes common academic and courtesy titles like:
+  * Academic: Dr, Professor, Prof
+  * Courtesy: Mr, Mrs, Ms, Miss, Mx
+  * Honorary: Sir, Lord, Lady, Dame
+* Cleans up extra whitespace
+* Works with both single authors and arrays of authors
+
+#### Usage
+
+```nunjucks
+{{ author | normalize_author }}
+```
+
+#### Examples
+
+```markdown
+{{ "Dr. Jane Doe" | normalize_author }}
+→ "Jane Doe"
+
+{{ "Prof. John Smith" | normalize_author }}
+→ "John Smith"
+
+{{ ["Mrs. Alice Brown", "Dr. Bob Wilson"] | normalize_author }}
+→ ["Alice Brown", "Bob Wilson"]
+```
+
 ---
 
 ## Practical Template Examples
@@ -266,6 +298,18 @@ uri: {{ highlights_url }}
 {% endif %}
 {% endif %}
 ***
+```
+
+#### Author Normalization Template Example
+
+```nunjucks
+---
+author: {{ author | normalize_author | join(', ') }}
+---
+
+Authors: {% for name in author | normalize_author -%}
+[[{{ name }}]]{% if not loop.last %}, {% endif %}
+{%- endfor %}
 ```
 
 ---
