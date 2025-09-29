@@ -107,7 +107,7 @@ These variables are available **only** inside the **Highlight Template**.
 | Variable | Description | Example |
 |---|---|---|
 | `location` | The position reference (e.g., page) | `"Page 42"` |
-| `location_url` | A direct link to the location (e.g., Kindle) | `"kindle://..."` |
+| `location_url` | A direct link to the location (e.g., Kindle). Empty (undefined/empty if ASIN and/or `location` are not available) | `"kindle://..."` |
 | `url` | A direct link to the highlight on Readwise | `"https://readwise.io/open/..."` |
 
 #### Highlight Metadata
