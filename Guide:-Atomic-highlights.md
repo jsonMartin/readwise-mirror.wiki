@@ -1,4 +1,4 @@
-# Atomic Highlights
+## Atomic Highlights
 
 The atomizer transforms your Readwise highlights and notes into individual, atomic files. Instead of keeping all highlights in a single document, each highlight becomes a separate note file.
 
