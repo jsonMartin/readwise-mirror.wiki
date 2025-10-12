@@ -340,4 +340,4 @@ Authors: {% for name in author | normalize_author -%}
 
 The templating is based on the [`nunjucks`](https://mozilla.github.io/nunjucks/templating.html) templating library and thus shares its limitations.
 
-[^1]: This also works for JSON when using the `dump()` filter: `json: {{ json | dump(4) | fme(true) }}` will escape the variable `json`
+[^1]: This also works for JSON when using the `dump()` filter: `json: {{ json | dump(4) | fme(true) }}`, will dump a variable `json` into a text, and then escape it in multiline mode.
