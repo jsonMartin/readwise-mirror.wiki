@@ -1,32 +1,51 @@
 ## Atomic Highlights
 
-The atomizer transforms your Readwise highlights and notes into individual, atomic files. Instead of keeping all highlights in a single document, each highlight becomes a separate note file.
+The atomizer transforms your Readwise highlights and notes into individual, *atomic* files. Instead of keeping all highlights in a single document, each highlight becomes a separate note file.
 
 >[!WARNING]
->This function is currently alpha (if at all) and highy experimental. Expect things to break when enabling it, and use it only on a test Vault for the time being.
+>This function is currently beta and still quite experimental. Expect things to break when enabling it. Before applying it to your entire vault, we recommend applying it to a few notes individually by using the "**Update current note**" command.
 
 ## How It Works
 
 When enabled, the atomizer:
 
-1. Parses your highlights for special comments and extracts those blocks as separate files
-2. Places embedded references (`![[filename]]`) in the original document
-3. Maintains bi-directional links between parent note and atomic (highlight) notes by adding special properties to each atomic file that links back to the original note (TBC)
+1. Parses your highlights for special comments and extracts the content in those blocks as separate files
+2. It optionally places embedded references (`![[filename]]`) in the original document
+3. Maintains bi-directional links between parent note and atomic (highlight) notes by adding special properties to each atomic file that can bes used to link back to the original note
 
 ## How To Use It
 
 The atomizer works like a second nunjucks template dialect with two available blocks: `atomizer` and `frontmatter`.
 
-- With `atomizer`, you encapsulate a template block into a separate file. It has three parameters, `id`, `basename`, and `embed`. `id` must be set to the `{{ id }}` variable[^1], `basename` should be used to construct the filename of the highlights (can simply be `{{ id }}`, or something more complicated like the following), and `embed` controls whether a link to the *atom* will be included in the parent node.
+- With `atomizer`, you encapsulate a template block into a separate file. It has three parameters, `id`, `basename`, and `embed`. `id` must be set to the `{{ id }}` variable, `basename` should be used to construct the filename of the highlights (can simply be `{{ id }}`, or something more complicated like the following), and `embed` controls whether a link to the *atom* will be included in the parent node.
 - With `frontmatter`, you can create dedicated frontmatter for the atomized file which will overwrite the parent notes' values. We will always add the tracking property (default key: `uri`), and a new `parent` property which both link to the respective `readwise_url` value of the note or a highlight.
 
 >[!warning]
 >The atomizer can break things. If you use it outside the scope of a highlight, unexpected things might happen.
 
-The following is a rather complex example which will add both the highlight and the note to the frontmatter, as well as render both in meaningful ways in the body of the note.
+### Basic template
+
+In it's simplest form, an atomizing highlight template looks like the following. This template will render the highlight (`{{ text }}`) and note (`{{ note }}`) fiels in one file per highlight, without any additional frontmatter:
 
 ```markdown+nunjucks
-%%! atomize id={{ id }}, basename="hl-{{ doc.id }}-{{ id }}", embed=true !%%
+%%! atomize 
+  id={{ id }}, 
+  basename="hl-{{ doc.id }}-{{ id }}", 
+  embed=true !%%
+{{ text }}
+{{ note }}
+%%! endatomize !%%
+```
+
+### One file per note / highlight
+
+The following is a more complex example which will add both the highlight and the note to the frontmatter (properly escaped), as well as render both in meaningful ways in the body of the note.
+
+```markdown+nunjucks
+%%! atomize 
+  id={{ id }}, 
+  basename="hl-{{ doc.id }}-{{ id }}", 
+  embed=true !%%
 %%! frontmatter !%%
 title: {{ doc.title | fme(true) }} %%% This would render the title of the parent book %%%
 type: {{ ["highlight", "foo:bar"] | fme(true) }}
@@ -67,10 +86,61 @@ highlight:{{ text | replace('__', '==') | fme(true) }}
 ^{{ id }}-note
 {%- endif %}
 {%- endif %}
+```
 
+### Separate files for highlight and note
+
+This template will create a file per highlight and a separte note file (if the note exists):
+
+```markdown+nunjucks
+%%! atomize
+   id={{id}},
+   basename="hl-{{doc.id}}-{{id}}",
+   embed=true !%%
+%%! frontmatter !%%
+highlight:{{ text | replace('__', '==') | fme() }}
+%%! endfrontmatter !%%
+> [!quote]
+> {{ text | bq | replace('__', '==') }}  
+{%- if locationUrl %}
+> (*Original*: [{{ location }}]({{ locationUrl }}))
+{%- endif %}
+{%- if location_url %}
+> (*Original*: [{{ location }}]({{ location_url }})){%- endif %}
+^{{ id }}
+
+({% if url %}[Source]({{ url }}), {% endif %}[Readwise]({{ readwise_url }}), [[{{ highlighted_at }}|{{ highlighted_at }}]])
+%%! endatomize !%%
+
+{#- This note will only be rendered as an atomized file if a note exists.
+# }
+{%- if note %}
+%%! atomize
+   id={{id}},
+   basename="note-{{doc.id}}-{{id}}",
+   embed=true !%%
+%%! frontmatter !%%
+note: {{ note | qa | fme() }}
+%%! endfrontmatter !%%
+{%- if note | is_qa %}
+{{ note | qa }}
+^{{ id }}-note
+{%- else %}
+{{ note }}
+{%- endif %}
+
+({% if url %}[Source]({{ url }}), {% endif %}[Readwise]({{ readwise_url }}), [[{{ highlighted_at }}|{{ highlighted_at }}]])
+
+----
+%%! endatomize !%%
+{% endif %}
 ```
 
 >[!important]
->Enabling this feature will create new files in your vault. Consider testing with a small subset first to understand the workflow and impact.
+>Enabling this feature will create *many* new files in your vault. Consider testing with a small subset first to understand the workflow and impact.
 
-[^1]: We might eventually find a better way to create these, e.g. by using a macro or another tag for the first `nunjucks` pass. Right now, you have to ensure you set these properly. Otherwise, things will break.
+## Limitations
+
+Contrary to the parent note, the atomized files are not (yet) tracked. Every run will completely overwrite any file created by the atomizer. If you change the basename template, new files with different names will be created.
+
+For the time being, we do not expose the (final) filename of the parent node in the atomic files. This means it is not possible to properly create backlinks to the parent in the atomic files.
