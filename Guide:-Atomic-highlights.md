@@ -141,7 +141,7 @@ note: {{ note | qa | fme }}
 
 ## Limitations
 
-Contrary to the parent note, the atomized files are not (yet) tracked. Every run will completely overwrite any file created by the atomizer. If you change the basename template, new files with different names will be created. Looking into this and potentially enabling it is on the Roadmap (without ETA).
+Contrary to the parent note, the atomized files are not (yet) tracked. Every run will completely overwrite any file created by the atomizer. If you change the basename template, new files with different names will be created. Looking into this and potentially enabling tracking for atomized notes is on the Roadmap (without ETA).
 
 For the time being, we do not expose the (final) filename of the parent node in the atomic files. This means it is not possible to properly create backlinks to the parent in the atomic files.
 
