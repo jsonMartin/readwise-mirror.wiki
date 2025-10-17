@@ -48,9 +48,9 @@ The following is a more complex example which will add both the highlight and th
   embed=true !%%
 %%! frontmatter !%%
 title: {{ doc.title | fme(true) }} %%% This would render the title of the parent book %%%
-type: {{ ["highlight", "foo:bar"] | fme(true) }}
+type: {{ ["highlight", "foo:bar"] | fme }}
 note: {{ note | qa | fme(true) }}
-highlight:{{ text | replace('__', '==') | fme(true) }} 
+highlight:{{ text | replace('__', '==') | fme }} 
 %%! endfrontmatter !%%
 
 {#- Highlight template that does a few things:
@@ -98,7 +98,7 @@ This template will create a file per highlight and a separte note file (if the n
    basename="hl-{{doc.id}}-{{id}}",
    embed=true !%%
 %%! frontmatter !%%
-highlight:{{ text | replace('__', '==') | fme() }}
+highlight:{{ text | replace('__', '==') | fme }}
 %%! endfrontmatter !%%
 > [!quote]
 > {{ text | bq | replace('__', '==') }}  
@@ -120,7 +120,7 @@ highlight:{{ text | replace('__', '==') | fme() }}
    basename="note-{{doc.id}}-{{id}}",
    embed=true !%%
 %%! frontmatter !%%
-note: {{ note | qa | fme() }}
+note: {{ note | qa | fme }}
 %%! endfrontmatter !%%
 {%- if note | is_qa %}
 {{ note | qa }}
