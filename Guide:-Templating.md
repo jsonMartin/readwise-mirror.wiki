@@ -126,7 +126,7 @@ Filters are functions you can apply to variables to transform their output. The 
 
 | Filter | Description | Example |
 |---|---|---|
-| `fme` | Escapes frontmatter, deals with multi-line text, quotes, and other special characters. | `{{ text \| fme(true) }}` |
+| `fme` | Escapes frontmatter, deals with multi-line text, quotes, and other special characters. Use this as the last filter to escape (all) variables in your frontmatter templates or in [Atomizer](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Atomic-highlights) blocks| `{{ text \| fme }}` |
 | `bq` | Adds blockquote markers (`>`) to each line of text. | `{{ text \| bq }}` |
 | `is_qa`| Returns `true` if a note contains the `.qa` action tag. | `{% if note \| is_qa %}` |
 | `qa` | Converts a `.qa` note into a Q&A format. | `{{ note \| qa }}` |
@@ -134,7 +134,7 @@ Filters are functions you can apply to variables to transform their output. The 
 
 ### Frontmatter Escape Filter (`fme`)
 
-This filter escapes the input and ensures valid frontmatter is generated. Use it in the frontmatter templates.
+This filter escapes the input and ensures valid frontmatter is generated. It works for both single-line and multi-line values. Use it in the frontmatter templates and in [`atomize`](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Atomic-highlights) blocks in the highlights template.
 
 The following will escape a single-line value:
 
@@ -144,14 +144,16 @@ title: {{ title | fme }}
 ---
 ```
 
-The following escapes two multi-line strings into a properly formatted frontmatter property[^1]
+The following escapes the note and highlight into a properly formatted frontmatter property which can be used in an [`atomize`](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Atomic-highlights) block:
 
 ```nunjucks
 ---
-highlight: {{ text | fme(true) }} 
-note: {{ note | fme(true) }}
+highlight: {{ text | fme }} 
+note: {{ note | fme }}
 ---
 ```
+
+N.B.: This also works for JSON when using the `dump()` filter: `json: {{ json | dump(4) | fme(true) }}`, will dump a variable `json` into a text, and then escape it into a valid multiline block.
 
 ### Blockquote Filter (`bq`)
 
@@ -339,5 +341,3 @@ Authors: {% for name in author | normalize_author -%}
 ### Template limitations
 
 The templating is based on the [`nunjucks`](https://mozilla.github.io/nunjucks/templating.html) templating library and thus shares its limitations.
-
-[^1]: This also works for JSON when using the `dump()` filter: `json: {{ json | dump(4) | fme(true) }}`, will dump a variable `json` into a text, and then escape it in multiline mode.

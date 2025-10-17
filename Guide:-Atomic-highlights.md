@@ -21,7 +21,7 @@ The atomizer works like a second nunjucks template dialect with two available bl
 - With `frontmatter`, you can create dedicated frontmatter for the atomized file which will overwrite the parent notes' values. We will always add the tracking property (default key: `uri`), and a new `parent` property which both link to the respective `readwise_url` value of the note or a highlight.
 
 >[!warning]
->The atomizer can break things. If you use it outside the scope of a highlight, unexpected things might happen.
+>The atomizer can break things. If you use it outside the scope of a highlight, unexpected things might happen. You should escape all variables used for values in your frontmatter `key: value` pairs with the [`fme` filter](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating#frontmatter-escape-filter-fme): `key: {{ variable | fme }}`.
 
 ### Basic template
 
