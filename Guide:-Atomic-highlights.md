@@ -48,9 +48,9 @@ The following is a more complex example which will add both the highlight and th
   basename="hl-{{ doc.id }}-{{ id }}", 
   embed=true !%%
 %%! frontmatter !%%
-title: {{ doc.title | fme(true) }} %%% This would render the title of the parent book %%%
+title: {{ doc.title | fme }} %%% This would render the title of the parent book %%%
 type: {{ ["highlight", "foo:bar"] | fme }}
-note: {{ note | qa | fme(true) }}
+note: {{ note | qa | fme }}
 highlight:{{ text | replace('__', '==') | fme }} 
 %%! endfrontmatter !%%
 
@@ -87,6 +87,7 @@ highlight:{{ text | replace('__', '==') | fme }}
 ^{{ id }}-note
 {%- endif %}
 {%- endif %}
+%%! endatomize !%%
 ```
 
 ### Separate files for highlight and note
