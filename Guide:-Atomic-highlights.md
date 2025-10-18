@@ -3,7 +3,7 @@
 The atomizer transforms your Readwise highlights and notes into individual, *atomic* files. Instead of keeping all highlights in a single document, each highlight becomes a separate note file.
 
 >[!WARNING]
->This function is currently beta and still quite experimental. Expect things to break when enabling it. Before applying it to your entire vault, we recommend applying it to a few notes individually by using the "**Update current note**" command.
+>This function is currently beta and still quite experimental. Expect things to break when enabling it. Before applying it to your entire vault, we recommend applying it to a few notes individually by using the "**Update current note**" command. Please also have a look at the [Limitations](#limitations) and [Caveats](#caveats) sections below. In particular, you should be aware of the massive amount of new files a (full) sync might possibly create.
 
 ## How It Works
 
@@ -93,12 +93,12 @@ highlight:{{ text | replace('__', '==') | fme }}
 This template will create a file per highlight and a separte note file (if the note exists):
 
 ```markdown+nunjucks
-%%! atomize
-   id={{id}},
-   basename="hl-{{doc.id}}-{{id}}",
+%%! atomize 
+   id={{id}}, 
+   basename="hl-{{doc.id}}-{{id}}", 
    embed=true !%%
 %%! frontmatter !%%
-highlight:{{ text | replace('__', '==') | fme }}
+highlight:{{ text | replace('__', '==') | fme }} 
 %%! endfrontmatter !%%
 > [!quote]
 > {{ text | bq | replace('__', '==') }}  
@@ -113,11 +113,11 @@ highlight:{{ text | replace('__', '==') | fme }}
 %%! endatomize !%%
 
 {#- This note will only be rendered as an atomized file if a note exists.
-# }
+#}
 {%- if note %}
-%%! atomize
-   id={{id}},
-   basename="note-{{doc.id}}-{{id}}",
+%%! atomize 
+   id={{id}}, 
+   basename="note-{{doc.id}}-{{id}}", 
    embed=true !%%
 %%! frontmatter !%%
 note: {{ note | qa | fme }}
@@ -130,8 +130,6 @@ note: {{ note | qa | fme }}
 {%- endif %}
 
 ({% if url %}[Source]({{ url }}), {% endif %}[Readwise]({{ readwise_url }}), [[{{ highlighted_at }}|{{ highlighted_at }}]])
-
-----
 %%! endatomize !%%
 {% endif %}
 ```
@@ -146,3 +144,10 @@ Contrary to the parent note, the atomized files are not (yet) tracked. Every run
 For the time being, we do not expose the (final) filename of the parent node in the atomic files. This means it is not possible to properly create backlinks to the parent in the atomic files.
 
 The location of the files created by the atomizer can not be set, it is fixed to `Highlights` in the Readwise library.
+
+## Caveats
+
+When migrating to *atomic notes*, you should consider the following:
+
+- Atomizing notes potentially creates a massive amount of new files (in the 10'000's for huge Readwise libraries). Depending on other features and plugins you have enabled, using the *atomizing* feature can considerably increase the time needed for a sync from Readwise. This is in particular true if you do a full-sync. Features that might interfere are in particular those related to speacial handling of individual files: Enabling Obsidian sync for your Vault (or another online-sync solution, for that matter), having the **Highlights** folder and its contents being shown in the sidebar, using plugins that set icons for individual files, or (if you extensively use frontmatter in your highlight notes) plugins related to frontmatter (incl. `dataview` and related ones). There's not much we can do about in the plugin. You can try to exclude the Highlights folder if the plugin allows that and if it makes sense.
+- If you use block embeds (`![[Readwise note^<id>]]`, where `<id>` is the value of a highlight's `id` used in the highlight template), these links will mostly break. There are manual ways to deal with that, including
