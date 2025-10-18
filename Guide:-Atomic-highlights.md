@@ -11,14 +11,15 @@ When enabled, the atomizer:
 
 1. Parses your highlights for special comments and extracts the content in those blocks as separate files
 2. It optionally places embedded references (`![[filename]]`) in the original document
-3. Maintains bi-directional links between parent note and atomic (highlight) notes by adding special properties to each atomic file that can bes used to link back to the original note
+3. It optionally inherits the **Frontmatter template** of the parent note as basis for the atomic note's frontmatter
+4. Maintains bi-directional links between parent note and atomic (highlight) notes by adding special properties to each atomic file that can bes used to link back to the original note
 
 ## How To Use It
 
 The atomizer works like a second nunjucks template dialect with two available blocks: `atomizer` and `frontmatter`.
 
 - With `atomizer`, you encapsulate a template block into a separate file. It has three parameters, `id`, `basename`, and `embed`. `id` must be set to the `{{ id }}` variable, `basename` should be used to construct the filename of the highlights (can simply be `{{ id }}`, or something more complicated like the following), and `embed` controls whether a link to the *atom* will be included in the parent node.
-- With `frontmatter`, you can create dedicated frontmatter for the atomized file which will overwrite the parent notes' values. We will always add the tracking property (default key: `uri`), and a new `parent` property which both link to the respective `readwise_url` value of the note or a highlight.
+- With `frontmatter`, you can create dedicated frontmatter for the atomized file. This will overwrite the parent notes' values if frontmatter inheritance is enabled. We will always add the tracking property (default key: `uri`), and a new *parent* property (default key: `parent`) which both link to the respective `readwise_url` value of the note or a highlight.
 
 >[!warning]
 >The atomizer can break things. If you use it outside the scope of a highlight, unexpected things might happen. You should escape all variables used for values in your frontmatter `key: value` pairs with the [`fme` filter](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating#frontmatter-escape-filter-fme): `key: {{ variable | fme }}`.
@@ -149,5 +150,5 @@ The location of the files created by the atomizer can not be set, it is fixed to
 
 When migrating to *atomic notes*, you should consider the following:
 
-- Atomizing notes potentially creates a massive amount of new files (in the 10'000's for huge Readwise libraries). Depending on other features and plugins you have enabled, using the *atomizing* feature can considerably increase the time needed for a sync from Readwise. This is in particular true if you do a full-sync. Features that might interfere are in particular those related to speacial handling of individual files: Enabling Obsidian sync for your Vault (or another online-sync solution, for that matter), having the **Highlights** folder and its contents being shown in the sidebar, using plugins that set icons for individual files, or (if you extensively use frontmatter in your highlight notes) plugins related to frontmatter (incl. `dataview` and related ones). There's not much we can do about in the plugin. You can try to exclude the Highlights folder if the plugin allows that and if it makes sense.
+- Atomizing notes potentially creates a massive amount of new files (in the 10'000's for huge Readwise libraries). Depending on other features and plugins you have enabled, using the *atomizing* feature can considerably increase the time needed for a sync from Readwise. This is in particular true if you do a full-sync, but has less impact when doing an update sync or syncing an individual note. Features that might interfere are in particular those related to special handling of individual files: Enabling Obsidian sync for your Vault (or another online-sync solution, for that matter), having the **Highlights** folder and its contents being shown in the sidebar, using plugins that set icons for individual files, or (if you extensively use frontmatter in your highlight notes) plugins related to frontmatter (incl. `dataview` and related ones). There's not much we can do about this in the plugin. You can try to exclude the Highlights folder if the plugin allows that and if it makes sense.
 - If you use block embeds (`![[Readwise note^<id>]]`, where `<id>` is the value of a highlight's `id` used in the highlight template), these links will mostly break. There are manual ways to deal with that, including
