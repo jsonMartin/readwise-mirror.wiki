@@ -25,6 +25,8 @@ The atomizer works like a second nunjucks template dialect with two available bl
 >[!warning]
 >The atomizer can break things. If you use it outside the scope of a highlight, unexpected things might happen. You should escape all variables used for values in your frontmatter `key: value` pairs with the [`fme` filter](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating#frontmatter-escape-filter-fme): `key: {{ variable | fme }}`.
 
+The atomizer opens a whole world of possibilities. The following examples are some simpler approaches, you can find some more advanced examples in the following Guide: [Advanced atomizer examples](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Advanced-atomizer-examples) in the Wiki.
+
 ### Basic template
 
 In it's simplest form, an atomizing highlight template looks like the following. This template will render the highlight (`{{ text }}`) and note (`{{ note }}`) fiels in one file per highlight, without any additional frontmatter:
