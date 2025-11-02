@@ -6,7 +6,7 @@ All advanced frontmatter features **require File Tracking to be enabled**.
 
 The **"Update frontmatter"** setting controls how the plugin handles existing frontmatter during a sync.
 
-## When Enabled (Recommended)
+## When Enabled (Recommended, default for new installs)
 
 This is the "merge" or "update" mode.
 

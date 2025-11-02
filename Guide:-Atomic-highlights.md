@@ -12,14 +12,15 @@ When enabled, the atomizer:
 1. Parses your highlights for special comments and extracts the content in those blocks as separate files
 2. It optionally places embedded references (`![[filename]]`) in the original document
 3. It optionally inherits the **Frontmatter template** of the parent note as basis for the atomic note's frontmatter
-4. Maintains bi-directional links between parent note and atomic (highlight) notes by adding special properties to each atomic file that can bes used to link back to the original note
+4. Maintains bi-directional links between parent note and atomic (highlight) notes by adding special properties to each atomic file that can bes used to link back to the original note, and by exposing the linktext of the parent note for backlinking
+5. Allows the user to **conditionally** atomize notes by setting a special property (`rw-atomize`) to `true`
 
 ## How To Use It
 
 The atomizer works like a second nunjucks template dialect with two available blocks: `atomizer` and `frontmatter`.
 
 - With `atomizer`, you encapsulate a template block into a separate file. It has three parameters, `id`, `basename`, and `embed`. `id` must be set to the `{{ id }}` variable, `basename` should be used to construct the filename of the highlights (can simply be `{{ id }}`, or something more complicated like the following), and `embed` controls whether a link to the *atom* will be included in the parent node.
-- With `frontmatter`, you can create dedicated frontmatter for the atomized file. This will overwrite the parent notes' values if frontmatter inheritance is enabled. We will always add the tracking property (default key: `uri`), and a new *parent* property (default key: `parent`) which both link to the respective `readwise_url` value of the note or a highlight.
+- With `frontmatter`, you can create dedicated frontmatter for the atomized file. This will overwrite the parent notes' values if frontmatter inheritance is enabled. We will always add the tracking property (default key: `uri`), and a new *parent* property (default key: `rw-parent`) which both link to the respective `readwise_url` value of the note or a highlight.
 
 >[!warning]
 >The atomizer can break things. If you use it outside the scope of a highlight, unexpected things might happen. You should escape all variables used for values in your frontmatter `key: value` pairs with the [`fme` filter](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating#frontmatter-escape-filter-fme): `key: {{ variable | fme }}`.
@@ -38,9 +39,9 @@ In it's simplest form, an atomizing highlight template looks like the following.
 %%! endatomize !%%
 ```
 
-### One file per note / highlight
+### One file per note / highlight & parent backlink
 
-The following is a more complex example which will add both the highlight and the note to the frontmatter (properly escaped), as well as render both in meaningful ways in the body of the note.
+The following is a more complex example which will add both the highlight and the note to the frontmatter (properly escaped), as well as render both in meaningful ways in the body of the note. It also includes a backlink to the parent note, based on the `doc.linktext` property.
 
 ```markdown+nunjucks
 %%! atomize 
@@ -51,7 +52,8 @@ The following is a more complex example which will add both the highlight and th
 title: {{ doc.title | fme }} %%% This would render the title of the parent book %%%
 type: {{ ["highlight", "foo:bar"] | fme }}
 note: {{ note | qa | fme }}
-highlight:{{ text | replace('__', '==') | fme }} 
+highlight: {{ text | replace('__', '==') | fme }} 
+parent_note: "[[{{ doc.linktext }}]]" %%% This will include a backlink to the parent note in the frontmatter
 %%! endfrontmatter !%%
 
 {#- Highlight template that does a few things:
@@ -101,6 +103,7 @@ This template will create a file per highlight and a separte note file (if the n
    embed=true !%%
 %%! frontmatter !%%
 highlight:{{ text | replace('__', '==') | fme }} 
+parent_note: "[[{{ doc.linktext }}]]" %%% This will include a backlink to the parent note in the frontmatter
 %%! endfrontmatter !%%
 > [!quote]
 > {{ text | bq | replace('__', '==') }}  
@@ -123,6 +126,7 @@ highlight:{{ text | replace('__', '==') | fme }}
    embed=true !%%
 %%! frontmatter !%%
 note: {{ note | qa | fme }}
+parent_note: "[[{{ doc.linktext }}]]" %%% This will include a backlink to the parent note in the frontmatter
 %%! endfrontmatter !%%
 {%- if note | is_qa %}
 {{ note | qa }}
@@ -139,11 +143,36 @@ note: {{ note | qa | fme }}
 >[!important]
 >Enabling this feature will create *many* new files in your vault. Consider testing with a small subset first to understand the workflow and impact.
 
+## Conditional atomizer
+
+For large vaults, atomizing all your Readwise notes might neither be practical nor desirable (See [Caveats](#caveats)). By enabling conditional atomizing in the settings, you can control which notes will be atomized and which ones not. This way, you can gradually build-up an atomic library. If enabled, you must set `rw-atomize` to `true` for an individual note. Once enabled, that specific note will be atomized the next time it is updated. If you set `rw-atomize` to `true` in the frontmatter, all new or updated notes will be atomized.
+
+You can also use templating logic to set the property dynamically: For example, if you use a block like the following in your frontmatter template, `rw-atomize` would be set whenever a note has the `atomize` tag set in Readwise.  
+
+```nunjucks
+{%- if "atomize" in tags_nohash %}
+rw-atomize: true
+{% else %}
+rw-atomize: false
+{%- endif %}
+```
+
+The following would atomize all Readwise docs in the `article` category:
+
+```nunjucks
+{%- if category == "articles" %}
+rw-atomize: true
+{% else %}
+rw-atomize: false
+{%- endif %}
+```
+
+>[!warning]
+>Atomic notes and highlights created this way will not be deleted automatically when you *disable* `rw-atomize` for a file, you have to manually clean up your Vault.
+
 ## Limitations
 
 Contrary to the parent note, the atomized files are not (yet) tracked. Every run will completely overwrite any file created by the atomizer. If you change the basename template, new files with different names will be created. Looking into this and potentially enabling tracking for atomized notes is on the Roadmap (without ETA).
-
-For the time being, we do not expose the (final) filename of the parent node in the atomic files. This means it is not possible to properly create backlinks to the parent in the atomic files.
 
 The location of the files created by the atomizer can not be set, it is fixed to `Highlights` in the Readwise library.
 

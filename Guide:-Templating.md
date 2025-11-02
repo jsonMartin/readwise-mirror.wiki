@@ -287,12 +287,11 @@ This setup is clean and simple, focusing on basic metadata and clear presentatio
 **Frontmatter Template:**
 
 ```nunjucks
----
+title: {{ title }}
 tags: [readwise, {{ category }}]
 author: "{{ author | join(', ') }}"
 source: {{ source_url }}
 uri: {{ highlights_url }}
----
 ```
 
 **Header Template:**
