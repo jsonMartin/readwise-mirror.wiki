@@ -25,7 +25,7 @@ The atomizer works like a second nunjucks template dialect with two available bl
 >[!warning]
 >The atomizer can break things. If you use it outside the scope of a highlight, unexpected things might happen. You should escape all variables used for values in your frontmatter `key: value` pairs with the [`fme` filter](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Templating#frontmatter-escape-filter-fme): `key: {{ variable | fme }}`.
 
-The atomizer opens a whole world of possibilities. The following examples are some simpler approaches, you can find some more advanced examples in the following Guide: [Advanced atomizer examples](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Advanced-atomizer-examples) in the Wiki.
+The atomizer opens a whole world of possibilities. The following examples are some simpler approaches, you can find some more advanced examples in the Guide with [Advanced atomizer examples](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Advanced-atomizer-examples) in the Wiki.
 
 ### Basic template
 
@@ -143,13 +143,13 @@ parent_note: "[[{{ doc.linktext }}]]" %%% This will include a backlink to the pa
 ```
 
 >[!important]
->Enabling this feature will create *many* new files in your vault. Consider testing with a small subset first to understand the workflow and impact.
+>Enabling this feature will create *many* new files in your vault. Consider testing with a small subset first to understand the workflow and impact. You can also use the conditional atomizer (see [below](#conditional-atomizer)) to reduce the number of atomic files.
 
 ## Conditional atomizer
 
 For large vaults, atomizing all your Readwise notes might neither be practical nor desirable (See [Caveats](#caveats)). By enabling conditional atomizing in the settings, you can control which notes will be atomized and which ones not. This way, you can gradually build-up an atomic library. If enabled, you must set `rw-atomize` to `true` for an individual note. Once enabled, that specific note will be atomized the next time it is updated. If you set `rw-atomize` to `true` in the frontmatter, all new or updated notes will be atomized.
 
-You can also use templating logic to set the property dynamically: For example, if you use a block like the following in your frontmatter template, `rw-atomize` would be set whenever a note has the `atomize` tag set in Readwise, whereas all notes without the tag would not be atomized.
+You can use templating logic to set the property dynamically: For example, if you use a block like the following in your frontmatter template, `rw-atomize` would be set whenever a note has the `atomize` tag set in Readwise, whereas all notes without the tag would not be atomized.
 
 ```nunjucks
 {%- if "atomize" in tags_nohash %}
@@ -176,6 +176,8 @@ rw-atomize: true
 rw-atomize: false
 {%- endif %}
 ```
+
+More examples can be found in the [Advanced atomizer examples](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Advanced-atomizer-examples) in the Wiki.
 
 >[!warning]
 >Atomic notes and highlights created this way will not be deleted automatically when you *disable* `rw-atomize` for a file, you have to manually clean up your Vault.
