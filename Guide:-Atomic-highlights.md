@@ -152,7 +152,7 @@ For large vaults, atomizing all your Readwise notes might neither be practical n
 You can use templating logic to set the property dynamically: For example, if you use a block like the following in your frontmatter template, `rw-atomize` would be set whenever a note has the `atomize` tag set in Readwise, whereas all notes without the tag would not be atomized.
 
 ```nunjucks
-{%- if "atomize" in tags_nohash %}
+{%- if "atomize" in tags %}
 rw-atomize: true
 {% else %}
 rw-atomize: false 
@@ -162,7 +162,7 @@ rw-atomize: false
 If you want to be able to toggle atomization based on a tag, and manually toggle atomization as well, you can simply remove the `{% else %}` block (note though that this will not allow you to manually *disable* atomization for notes whose `rw-atomize` property is set to `true` because of a tag):
 
 ```nunjucks
-{%- if "atomize" in tags_nohash %}
+{%- if "atomize" in tags %}
 rw-atomize: true
 {%- endif %}
 ```
@@ -177,7 +177,7 @@ rw-atomize: false
 {%- endif %}
 ```
 
-More examples can be found in the [Advanced atomizer examples](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Advanced-atomizer-examples) in the Wiki.
+More examples can be found under [Advanced atomizer examples](https://github.com/jsonMartin/readwise-mirror/wiki/Guide:-Advanced-atomizer-examples) in the Wiki.
 
 >[!warning]
 >Atomic notes and highlights created this way will not be deleted automatically when you *disable* `rw-atomize` for a file, you have to manually clean up your Vault.
