@@ -147,13 +147,21 @@ parent_note: "[[{{ doc.linktext }}]]" %%% This will include a backlink to the pa
 
 For large vaults, atomizing all your Readwise notes might neither be practical nor desirable (See [Caveats](#caveats)). By enabling conditional atomizing in the settings, you can control which notes will be atomized and which ones not. This way, you can gradually build-up an atomic library. If enabled, you must set `rw-atomize` to `true` for an individual note. Once enabled, that specific note will be atomized the next time it is updated. If you set `rw-atomize` to `true` in the frontmatter, all new or updated notes will be atomized.
 
-You can also use templating logic to set the property dynamically: For example, if you use a block like the following in your frontmatter template, `rw-atomize` would be set whenever a note has the `atomize` tag set in Readwise.  
+You can also use templating logic to set the property dynamically: For example, if you use a block like the following in your frontmatter template, `rw-atomize` would be set whenever a note has the `atomize` tag set in Readwise, whereas all notes without the tag would not be atomized.
 
 ```nunjucks
 {%- if "atomize" in tags_nohash %}
 rw-atomize: true
 {% else %}
-rw-atomize: false
+rw-atomize: false 
+{%- endif %}
+```
+
+If you want to be able to toggle atomization based on a tag, and manually toggle atomization as well, you can simply remove the `{% else %}` block (note though that this will not allow you to manually *disable* atomization for notes whose `rw-atomize` property is set to `true` because of a tag):
+
+```nunjucks
+{%- if "atomize" in tags_nohash %}
+rw-atomize: true
 {%- endif %}
 ```
 
