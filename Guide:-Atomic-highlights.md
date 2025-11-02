@@ -1,19 +1,19 @@
 ## Atomic Highlights
 
-The atomizer transforms your Readwise highlights and notes into individual, *atomic* files. Instead of keeping all highlights in a single document, each highlight becomes a separate note file.
+The Atomizer transforms your Readwise highlights and notes into individual, *atomic* files. Instead of keeping all highlights in a single document, highlights becomes a separate note file. It is an extremely versatile, powerful, and hopefully useful new function in the Readwise mirror plugin. Because it is so powerful and versatile, you should read this section carefully and make sure you understand the implications.
 
 >[!WARNING]
->This function is currently beta and still quite experimental. Expect things to break when enabling it. Before applying it to your entire vault, we recommend applying it to a few notes individually by using the "**Update current note**" command. Please also have a look at the [Limitations](#limitations) and [Caveats](#caveats) sections below. In particular, you should be aware of the massive amount of new files a (full) sync might possibly create.
+>This function is new and therefore not as tested as other parts of the plugin. Expect things to break when enabling it. Before applying it to your entire vault, we recommend applying it to a few notes individually by using the "**Update current note**" command, as well as by using the [conditional atomizing](#conditional-atomizer)). Please also have a look at the [Limitations](#limitations) and [Caveats](#caveats) sections below. In particular, **expect a severe performance hit** when enabling the Atomizer and syncing a lot of highlights: a potentially massive amount of new files will be generated. Obsidian will have to process all these, their metadata, and links to and from these files. A full sync might possibly create tens of thousands of small new files.
 
 ## How It Works
 
 When enabled, the atomizer:
 
-1. Parses your highlights for special comments and extracts the content in those blocks as separate files
-2. It optionally places embedded references (`![[filename]]`) in the original document
-3. It optionally inherits the **Frontmatter template** of the parent note as basis for the atomic note's frontmatter
-4. Maintains bi-directional links between parent note and atomic (highlight) notes by adding special properties to each atomic file that can bes used to link back to the original note, and by exposing the linktext of the parent note for backlinking
-5. Allows the user to **conditionally** atomize notes by setting a special property (`rw-atomize`) to `true`
+1. Parses your highlight template for special comments and extracts the content in those blocks as separate files
+2. Places embedded references (`![[filename]]`) in the original document to create a deep web of linked notes (Optional, recommended)
+3. Inherits the **Frontmatter template** of the parent note as basis for the atomic note's frontmatter (Optional)
+4. Maintains bi-directional links between parent note and atomic (highlight) notes by adding special properties to each atomic file that can be used to link back to the original note, and by exposing the linktext of the parent note for backlinking
+5. Allows the user to **conditionally** atomize notes by setting a special property (`rw-atomize`) to `true` (you can control what will be atomized with [conditional atomizing](#conditional-atomizer))
 
 ## How To Use It
 
@@ -184,7 +184,7 @@ More examples can be found under [Advanced atomizer examples](https://github.com
 
 ## Limitations
 
-Contrary to the parent note, the atomized files are not (yet) tracked. Every run will completely overwrite any file created by the atomizer. If you change the basename template, new files with different names will be created. Looking into this and potentially enabling tracking for atomized notes is on the Roadmap (without ETA).
+Contrary to the parent note, the atomized files are not (yet) tracked. Every run will completely overwrite any file created by the atomizer. If you change the basename template, new files with different names will be created, and links might break. Same is true for the `doc.linktext` to the parent note. Looking into this and potentially enabling tracking for atomized notes is on the Roadmap (without ETA).
 
 The location of the files created by the atomizer can not be set, it is fixed to `Highlights` in the Readwise library.
 
@@ -192,5 +192,5 @@ The location of the files created by the atomizer can not be set, it is fixed to
 
 When migrating to *atomic notes*, you should consider the following:
 
-- Atomizing notes potentially creates a massive amount of new files (in the 10'000's for huge Readwise libraries). Depending on other features and plugins you have enabled, using the *atomizing* feature can considerably increase the time needed for a sync from Readwise. This is in particular true if you do a full-sync, but has less impact when doing an update sync or syncing an individual note. Features that might interfere are in particular those related to special handling of individual files: Enabling Obsidian sync for your Vault (or another online-sync solution, for that matter), having the **Highlights** folder and its contents being shown in the sidebar, using plugins that set icons for individual files, or (if you extensively use frontmatter in your highlight notes) plugins related to frontmatter (incl. `dataview` and related ones). There's not much we can do about this in the plugin. You can try to exclude the Highlights folder if the plugin allows that and if it makes sense.
+- Atomizing notes potentially creates a massive amount of new files (in the 10'000's for huge Readwise libraries). Depending on other features and plugins you have enabled, **using the *atomizing* feature can considerably increase the time needed for a sync from Readwise**. This is in particular true if you do a full-sync, but has less impact when doing an update sync or syncing an individual note. Features that might interfere are in particular those related to special handling of individual files: Enabling Obsidian sync for your Vault (or another online-sync solution, for that matter), having the **Highlights** folder and its contents being shown in the sidebar, using plugins that set icons for individual files, or (if you extensively use frontmatter in your highlight notes) plugins related to frontmatter (incl. `dataview`, `bases`, and related ones). There's not much we can do about this in the plugin. You can try to exclude the Highlights folder if the plugin allows that and if it makes sense, and you can try the features that enable conditional atomizing (See [Conditional atomizer](#conditional-atomizer)).
 - If you use block embeds (`![[Readwise note^<id>]]`, where `<id>` is the value of a highlight's `id` used in the highlight template), these links will most likely break. There are manual ways to deal with that, including the [Persistent Links plugin for Obsidian](https://github.com/ivan-lednev/obsidian-persistent-links) which can fix broken links by finding the new file with the corresponding *block-id*.
