@@ -36,7 +36,8 @@ title: {{ doc.title | fme }} %%% This would render the title of the parent book 
 type: {{ ["highlight", "foo:bar"] | fme }}
 note: {{ note | qa | fme }}
 highlight: {{ text | replace('__', '==') | fme }} 
-parent_note: "[[{{ doc.linktext }}]]" %%% This will include a backlink to the parent note in the frontmatter
+tags: [{{ tags | replace('#', '') }}] {# This will render the tags #}
+parent_note: "[[{{ doc.linktext }}]]" {# This will include a backlink to the parent note in the frontmatter #}
 %%! endfrontmatter !%%
 
 {#- Highlight template that does a few things:
