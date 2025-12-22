@@ -22,6 +22,13 @@ Once installed and configured, the plugin offers the following commands in Obsid
 * **Update all Readwise note frontmatter**: Scan all notes in your Readwise library folder and update their frontmatter according to your current frontmatter template and protection settings, without changing the note content or filename. This is useful after changing your frontmatter template or protection settings. Command is only available if file tracking and frontmatter are enabled.
 * **Update current note**: Update the currently selected note based on the Readwise tracking property. Command is only available when file tracking is enabled.
 
+The plugin also offers the following contextual menus in the navigation pane. The menu items for files are only shown if the current file is a Readwise note (and if file tracking is enabled).
+
+* **Update all notes in folder** (Folder): Will find all valid Readwise note in the current folder and its subfolders and updates them
+* **Update this note** (File): Update the current note from Readwise. It will download and update with the most recent info from Readwise.
+* **View in Readwise** (File): Open the corresponding Readwise item in your browser
+* **Copy Readwise URL** (File): Copy the Readwise URL to the clipboard
+
 ## Special commands
 
 Those should be rarely needed, but offer convenience functions for special cases:
